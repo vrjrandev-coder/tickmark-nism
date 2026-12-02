@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickmark · NISM Mocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact and encouraging, like a good tutor; never a cluttered 2000s exam portal.
+   IDEA: the OMR answer sheet: bubbles you fill, a score you trust, a chapter map of where to revise.
+   PICTURE: the product itself: a live result card with chapter bars and workbook pages, as the hero.
+   COLOUR and TYPE: warm paper ground, deep ink, one indigo for every choice you make, coral only for "best value"; Karla throughout.
+   LAYOUT: one column of bands up to 1180px; exam console = sheet + bubble palette; everything stacks under 760px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#0d1020);--card:light-dark(#ffffff,#161a2e);--ink:light-dark(#13172b,#eceef6);--soft:light-dark(#5b6178,#a3a9c0);
+--line:light-dark(#e2e0d8,#2a3048);--tint:light-dark(#efeee8,#1d2238);--brand:light-dark(#3b3fd8,#9396ff);--brandbg:light-dark(#e9e9ff,#262a63);
+--brandink:#fff;--coral:light-dark(#e8492b,#ff7b5f);--ok:light-dark(#137a4b,#4fd18f);--okbg:light-dark(#e3f4ea,#0f2e20);
+--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fdeceb,#3a1513);--warn:light-dark(#a35d00,#f6b45a);--warnbg:light-dark(#fff2de,#3a2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}h3{font-size:21px;font-weight:700}
+p{margin:0 0 12px}a{color:var(--brand)}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--soft)}.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brandink)}.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{min-height:38px;padding:0 14px;font-size:15px}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(36px,6vw,80px) 0}
+.muted{color:var(--soft)}.small{font-size:14px}
+/* header */
+.hd{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:18px;min-height:66px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;text-decoration:none;color:var(--ink);margin-right:auto}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:16px}.nav a:hover,.nav a.on{background:var(--tint)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:19px;color:var(--soft);max-width:34em;margin:18px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.chip{background:var(--tint);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.5vw,28px)}
+.shadow{box-shadow:0 30px 60px -30px rgba(20,24,60,.35)}
+.demo .row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14.5px;margin:7px 0}
+.bar{height:10px;border-radius:6px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.ring{width:118px;height:118px;flex:none}
+.demohead{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-bad{background:var(--badbg);color:var(--bad)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-brand{background:var(--brandbg);color:var(--brand)}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+/* grids */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.exam h3{font-size:24px;margin:6px 0 4px}.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.fact{background:var(--tint);border-radius:12px;padding:10px}.fact b{display:block;font-size:20px;font-weight:800}.fact span{font-size:13px;color:var(--soft)}
+.feat svg{width:30px;height:30px;color:var(--brand);margin-bottom:10px}.feat h3{font-size:19px;margin-bottom:6px}.feat p{color:var(--soft);font-size:16px;margin:0}
+.secthead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+/* pricing */
+.toggle{display:inline-flex;background:var(--tint);border-radius:999px;padding:4px}.toggle button{border:0;background:none;padding:8px 18px;border-radius:999px;font-weight:700;min-height:40px}.toggle button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.price{text-align:center;position:relative;display:flex;flex-direction:column}
+.price .amt{font-size:52px;font-weight:800;letter-spacing:-.03em;margin:14px 0 0;white-space:nowrap}.price .per{color:var(--soft);margin-bottom:18px}
+.price ul{text-align:left;list-style:none;padding:0;margin:0 0 22px;flex:1}.price li{padding:7px 0 7px 28px;position:relative;border-top:1px solid var(--line);font-size:16px}
+.price li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
+.price.best{border:2px solid var(--brand)}.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.save{color:var(--coral);font-weight:700;font-size:15px;min-height:22px}
+details{border-top:1px solid var(--line);padding:14px 0}details summary{font-weight:700;cursor:pointer;font-size:18px}details p{color:var(--soft);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);font-size:14px}
+/* exam page */
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.test{display:flex;flex-direction:column;gap:6px}.test .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.test b{font-size:19px}.test .btn{margin-top:10px;align-self:flex-start}
+.diff{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.dopt{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:112px}
+.dopt b{font-size:18px}.dopt span{font-size:14px;color:var(--soft)}.dopt.sel{border:2.5px solid var(--brand);background:var(--brandbg)}
+.dots{display:flex;gap:4px;margin-bottom:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--brand)}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;margin:14px 0}
+.lockline{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+/* console */
+.ctop{position:sticky;top:0;z-index:12;background:var(--ink);color:var(--bg);}
+.ctop .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.ctop h1{font-size:17px;font-weight:700;flex:1;letter-spacing:0}.ctop small{display:block;font-weight:500;opacity:.7;font-size:13px}
+.timer{font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;padding:3px 14px;border-radius:10px;background:color-mix(in srgb,var(--bg) 14%,transparent)}.timer.low{background:var(--coral);color:#fff}
+.ctop .btn{min-height:40px}
+.console{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start;padding-top:22px;padding-bottom:40px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-bottom:12px}
+.qtext{font-size:19.5px;font-weight:500;margin-bottom:20px}.qtext p{margin:0 0 10px}.qtext .stmt{background:var(--tint);border-radius:10px;padding:8px 12px;font-size:17.5px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 16px;margin:0 0 10px;border-radius:14px;border:1.5px solid var(--line);background:transparent;font-size:17px;transition:background .15s,border-color .15s}
+.opt:hover{border-color:var(--soft)}.opt .k{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.sel{background:var(--brandbg);border:2.5px solid var(--brand);font-weight:600}.opt.sel .k{background:var(--brand);border-color:var(--brand);color:var(--brandink)}
+.picked{font-size:15px;color:var(--soft);min-height:24px;margin:2px 0 14px}.picked b{color:var(--brand)}
+.cnav{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}.cnav .grow{flex:1}
+.pal{position:sticky;top:86px}.pal h3{font-size:18px;margin-bottom:10px}
+.cnts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.cnt{background:var(--tint);border-radius:10px;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between}.cnt b{font-size:16px}
+.cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-height:46vh;overflow:auto;padding:3px}
+.cell{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;padding:0;position:relative}
+.cell.ans{background:var(--brand);border-color:var(--brand);color:var(--brandink)}.cell.skp{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.cell.mrk{box-shadow:0 0 0 2.5px var(--coral)}.cell.cur{outline:2.5px solid var(--ink);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);margin-top:12px}.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c);border:1.5px solid var(--b)}
+.palbtn{display:none}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(8,10,28,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.modal.on{display:flex}
+.modal .card{max-width:480px;width:100%;max-height:92vh;overflow:auto}
+.opts{display:grid;gap:8px;margin:14px 0}.radio{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);text-align:left;width:100%}
+.radio.sel{border:2.5px solid var(--brand);background:var(--brandbg)}.radio b{white-space:nowrap}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:20px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+/* results */
+.rhero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}.kpi{background:var(--tint);border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.kpi span{font-size:13.5px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:16px}th{text-align:left;font-size:14px;color:var(--soft);font-weight:600;padding:8px;border-bottom:1.5px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.focus li{margin:0 0 12px}.focus b{display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.filters .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{margin:0 0 12px}.rv .o{padding:8px 12px;border-radius:10px;margin:6px 0;border:1px solid var(--line);font-size:16px}
+.rv .o.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.rv .o.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);font-weight:700}
+.rv .ex{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:15.5px;margin-top:10px}
+.sec{margin-top:22px}.sec h2{font-size:26px;margin-bottom:12px}
+.rank{display:flex;gap:18px;align-items:center}.rank svg{flex:none}
+.hide{display:none!important}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.g3,.tests{grid-template-columns:repeat(2,minmax(0,1fr))}.diff{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.console{grid-template-columns:minmax(0,1fr)}.pal{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:20px 20px 0 0;z-index:20;transform:translateY(105%);transition:transform .25s;max-height:75vh}.pal.open{transform:none}.palbtn{display:inline-flex}}
+@media(max-width:640px){body{font-size:16px}.g2,.g3,.tests{grid-template-columns:minmax(0,1fr)}.diff{grid-template-columns:repeat(2,minmax(0,1fr))}.facts,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rhero{grid-template-columns:1fr}.qtext{font-size:17.5px}.hd .wrap{gap:8px 12px;padding-block:8px}.hd .btn{order:2}.nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -6px}.ctop h1{flex-basis:100%;font-size:15px}.ctop .wrap{gap:8px 10px;padding-block:8px}.ctop .timer{margin-right:auto}.acc{display:none}.nav a{padding:7px 9px;font-size:15px}.demo .row{grid-template-columns:8em minmax(0,1fr) 3em;font-size:13.5px}.timer{font-size:20px}.ctop h1 small{display:none}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-size:14px}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="tick" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header class="hd" id="hd"><div class="wrap">
+  <a class="logo" href="#home"><svg width="30" height="30" style="color:var(--brand)"><use href="#tick"/></svg>Tickmark</a>
+  <nav class="nav"><a href="#mfd" data-n="mfd">NISM V-A</a><a href="#pms" data-n="pms">NISM XXI-A</a><a href="#pricing" data-n="pricing">Pricing</a></nav>
+  <a class="btn pri sm" href="#practice">Free practice test</a>
+</div></header>
+
+<main id="app"></main>
+
+<div class="modal" id="modal"><div class="card" id="mbody" role="dialog" aria-modal="true"></div></div>
+
+<script src="questions.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('tm_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tm_'+k,JSON.stringify(v))}catch(e){}}};
+const EX={
+ mfd:{code:"NISM V-A",name:"Mutual Fund Distributors",short:"MFD",pass:50,neg:0,num:10,wb:"V-A workbook, March 2026 version"},
+ pms:{code:"NISM XXI-A",name:"PMS Distributors",short:"PMS",pass:60,neg:.1,num:20,wb:"XXI-A workbook, September 2026 version"}};
+const PRICES={mfd:{week:199,month:299},pms:{week:199,month:299},both:{week:249,month:499}};
+const PLAN_NAME={mfd:"NISM V-A · MFD",pms:"NISM XXI-A · PMS",both:"Both exams bundle"};
+const DNAME=["","Easy","Medium","Hard","Very hard"];
+const bank=ex=>BANK.filter(q=>q.ex===ex), byId=id=>BANK.find(q=>q.id===id);
+let period='month', T=null, R=null, tick=null;
+const access=ex=>{const a=store.get('access',{});const t=Math.max(a[ex]||0,a.both||0);return t>Date.now()?t:0};
+const fmtDate=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- small pictures ---------- */
+const ring=(pct,col,label,sub)=>{const r=52,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 120 120" role="img" aria-label="${esc(label)}"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--tint)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*Math.max(0,Math.min(1,pct))} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="62" text-anchor="middle" font-size="25" font-weight="800" fill="var(--ink)" font-family="Karla,system-ui,sans-serif">${esc(label)}</text><text x="60" y="82" text-anchor="middle" font-size="12" fill="var(--soft)" font-family="Karla,system-ui,sans-serif">${esc(sub)}</text></svg>`};
+const barCol=p=>p>=.75?'var(--ok)':p>=.5?'var(--warn)':'var(--bad)';
+const icons={
+ chart:'<path d="M5 26V12M12 26V6M19 26v-9M26 26V15" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>',
+ book:'<path d="M4 7c4-1.5 8-1.5 12 1v18c-4-2.5-8-2.5-12-1zM28 7c-4-1.5-8-1.5-12 1v18c4-2.5 8-2.5 12-1z" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/>',
+ dial:'<circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M16 17l6-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ calc:'<rect x="6" y="3" width="20" height="26" rx="3" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M10 9h12M11 16h2M19 16h2M11 22h2M19 22h2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ people:'<circle cx="11" cy="11" r="4.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="22" cy="12" r="3.5" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M3 27c1-5 4-8 8-8s7 3 8 8M19 20c4 0 7 2 8 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+ eye:'<path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M5 27L27 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'};
+const ic=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${icons[k]}</svg>`;
+
+/* ---------- views ---------- */
+function home(){
+ const demo=[["Taxation",1],["Role of portfolio managers",.82],["Portfolio mgmt process",.67],["Performance measurement",.4],["Regulatory & ethical",.5]];
+ return `
+<section class="band"><div class="wrap hero">
+ <div>
+  <h1>NISM mock exams that show you exactly what to revise</h1>
+  <p class="lead">Exam-style practice tests for NISM V-A (Mutual Fund Distributors) and XXI-A (PMS Distributors). See your score chapter by chapter, with the workbook pages to go back to, and choose how hard you want the questions.</p>
+  <div class="ctas"><a class="btn pri" href="#practice">Take a free 20-question test</a><a class="btn" href="#pricing">See pricing</a></div>
+  <div class="chips"><span class="chip">No answers shown mid-test</span><span class="chip">Workbook page references</span><span class="chip">Easy to very hard</span></div>
+ </div>
+ <div class="card shadow demo" aria-label="Sample result card">
+  <div class="demohead">${ring(.71,'var(--brand)','71.2','out of 100')}<div><span class="tag t-ok">Passed · pass mark 60</span><h3 style="margin:8px 0 2px">Full mock 2 · NISM XXI-A</h3><div class="muted small">74 correct · 18 wrong · 8 skipped · −1.8 negative</div></div></div>
+  ${demo.map(([n,p])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${p*100}%;background:${barCol(p)}"></i></div><b style="text-align:right">${Math.round(p*100)}%</b></div>`).join('')}
+  <div class="banner" style="margin-bottom:0">Revise next: Performance measurement, pp. 135–143 (TWRR, Sharpe vs Treynor)</div>
+  <div class="note">Sample result, for illustration</div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="secthead"><h2>Choose your exam</h2><p class="muted" style="margin:0">Both are required for most wealth management roles, and certificates need renewing every 3 years.</p></div>
+ <div class="g2">${['mfd','pms'].map(examCard).join('')}</div>
+ <p class="muted small" style="margin-top:14px">More NISM series coming soon.</p>
+</div></section>
+
+<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <h2 style="margin-bottom:26px">Built to be better than the practice sites you've used</h2>
+ <div class="g3">
+  ${[['chart','Chapter-by-chapter score','Every result breaks your score down by chapter, so your weakest areas are obvious at a glance.'],
+     ['book','Workbook pages to revise','Wrong answers point you to the exact pages of the current NISM workbook to read again.'],
+     ['dial','Difficulty you choose','Build a 25-question test of only easy, medium, hard or very hard questions. Very hard means very hard.'],
+     ['calc','Numericals-only practice','A dedicated set of calculation questions, with the Excel formula in every explanation.'],
+     ['eye','Real exam conditions','No right or wrong shown while you answer. Timer, skip, mark for review, then one score at the end.'],
+     ['people','Where you rank','See how you compare with everyone who has taken the same test, once enough people have.']]
+     .map(([i,h,p])=>`<div class="feat">${ic(i)}<h3>${h}</h3><p>${p}</p></div>`).join('')}
+ </div>
+</div></section>
+
+${pricing()}
+
+<section class="band" style="padding-top:0"><div class="wrap" style="max-width:820px">
+ <h2 style="margin-bottom:10px">Questions</h2>
+ <details><summary>Is this the official NISM exam?</summary><p>No. Tickmark is an independent practice platform and is not affiliated with NISM. Questions are original and written in the style of the real exam.</p></details>
+ <details><summary>Does my access renew automatically?</summary><p>No. You pay once for 7 or 30 days of access. Nothing renews unless you buy again.</p></details>
+ <details><summary>Which workbook versions do the page references use?</summary><p>${EX.mfd.wb}, and ${EX.pms.wb}.</p></details>
+ <details><summary>Will I see the right answer after each question?</summary><p>No, just like the real exam. You see your score, chapter breakdown and a short explanation for every question after you submit.</p></details>
+</div></section>
+<footer><div class="wrap">Tickmark · Independent NISM practice tests · Not affiliated with or endorsed by NISM</div></footer>`;
+}
+function examCard(ex){const e=EX[ex],a=access(ex);return `
+ <div class="card exam"><span class="tag t-brand">${e.code}</span><h3>${e.name}</h3>
+  <div class="facts"><div class="fact"><b>100</b><span>questions</span></div><div class="fact"><b>2 hrs</b><span>duration</span></div><div class="fact"><b>${e.pass}%</b><span>to pass</span></div><div class="fact"><b>${e.neg?'−'+e.neg:'None'}</b><span>negative marking</span></div></div>
+  <p class="muted">3 mini mocks (50 Q) · 3 full mocks (100 Q) · 4 difficulty sets · ${e.num}-question numericals set</p>
+  <div class="lockline"><b>${a?'<span class="tag t-ok">Unlocked until '+fmtDate(a)+'</span>':'From ₹199 a week'}</b><a class="btn pri sm" href="#${ex}">View tests</a></div>
+ </div>`}
+function pricing(){
+ const bullets={
+  mfd:["450+ exam-style V-A questions","3 mini + 3 full-length mocks","Easy to very hard custom tests","Numericals-only practice set","Chapter-by-chapter score breakdown","Workbook pages for every wrong answer","Compare how you did with peers"],
+  pms:["450+ exam-style XXI-A questions","3 mini + 3 full-length mocks","Easy to very hard custom tests","Numericals-only practice set (20 Q)","Chapter-by-chapter score breakdown","Workbook pages for every wrong answer","Compare how you did with peers"],
+  both:["Everything in V-A and XXI-A","12 mocks across both exams","All custom and numericals sets","Chapter breakdowns and page references","Compare how you did with peers"]};
+ const save=period==='week'?2*199-249:2*299-499;
+ return `<section class="band" id="pricing"><div class="wrap">
+ <div class="secthead"><div><h2>Simple pricing</h2><p class="muted" style="margin:8px 0 0">Pay once. No subscription, no auto-renewal.</p></div>
+  <div class="toggle" role="group" aria-label="Access period"><button data-period="week" class="${period==='week'?'on':''}">1 week</button><button data-period="month" class="${period==='month'?'on':''}">1 month</button></div></div>
+ <div class="g3">${['mfd','pms','both'].map(k=>`
+  <div class="card price ${k==='both'?'best':''}">${k==='both'?'<span class="ribbon">Best value</span>':''}
+   <h3>${PLAN_NAME[k]}</h3><div class="muted small">${k==='both'?'V-A and XXI-A together':EX[k].name}</div>
+   <div class="amt">₹${PRICES[k][period]}</div><div class="per">for ${period==='week'?'7 days':'30 days'} of access</div>
+   <div class="save">${k==='both'?'You save ₹'+save+' vs buying separately':''}</div>
+   <ul>${bullets[k].map(b=>`<li>${b}</li>`).join('')}</ul>
+   <button class="btn ${k==='both'?'pri':''}" data-buy="${k}">Get ${k==='both'?'both exams':EX[k].short} · ₹${PRICES[k][period]}</button>
+  </div>`).join('')}</div>
+ <p class="muted small" style="margin-top:14px;text-align:center">Prices in Indian rupees. Access starts the moment you pay.</p>
+</div></section>`}
+function practice(){return `<section class="band"><div class="wrap" style="max-width:880px">
+ <h1 style="font-size:clamp(30px,4vw,44px)">Free practice test</h1>
+ <p class="lead muted" style="font-size:19px;margin:14px 0 26px">20 questions across every chapter, from easy to very hard, under exam conditions. 24 minutes. You'll get a full chapter breakdown at the end. Pick your exam:</p>
+ <div class="g2">${['mfd','pms'].map(ex=>{const h=lastScore('free-'+ex);return `<div class="card exam"><span class="tag t-brand">${EX[ex].code}</span><h3>${EX[ex].name}</h3>
+  <p class="muted">20 questions · 24 minutes · ${EX[ex].neg?'−0.10 per wrong answer, as in the exam':'no negative marking, as in the exam'}</p>${h?`<p class="small">Last attempt: <b>${h}</b></p>`:''}
+  <button class="btn pri" data-start="free" data-ex="${ex}">Start ${EX[ex].short} test</button></div>`}).join('')}</div>
+</div></section>`}
+function lastScore(key){const h=store.get('hist',{})[key];return h?`${h.net} / ${h.total} (${h.pct}%)`:''}
+function examPage(ex){const e=EX[ex],a=access(ex),n=bank(ex).length;
+ const mocks=[1,2,3].map(i=>['mini'+i,'Mini mock '+i,50,60]).concat([1,2,3].map(i=>['full'+i,'Full mock '+i,100,120]));
+ return `<section class="band"><div class="wrap">
+ <span class="tag t-brand">${e.code}</span>
+ <h1 style="font-size:clamp(30px,4vw,46px);margin:10px 0 8px">${e.name}</h1>
+ <p class="muted">100 questions · 2 hours · pass mark ${e.pass}% · ${e.neg?'negative marking of 0.10 per wrong answer':'no negative marking'}</p>
+ <div class="card lockline" style="margin:18px 0 28px">${a?`<div><b>Unlocked</b><div class="muted small">Your access runs until ${fmtDate(a)}</div></div><span class="tag t-ok">Full access</span>`:`<div><b>Unlock every mock and custom test</b><div class="muted small">₹199 for a week or ₹299 for a month · or both exams from ₹249</div></div><button class="btn pri" data-buy="${ex}">Unlock ${e.short}</button>`}</div>
+ ${a?`<div class="banner">Preview build: every test below draws from the ${n}-question sample bank. The full 450-question bank comes next.</div>`:''}
+ <h2 style="font-size:28px;margin-bottom:14px">Mock exams</h2>
+ <div class="tests">${mocks.map(([id,t,q,m])=>{const h=lastScore(ex+'-'+id);return `<div class="card test"><div class="top"><b>${t}</b>${a?'':'<span class="tag t-warn">Locked</span>'}</div><span class="muted small">${q} questions · ${m} minutes · mixed difficulty</span>${h?`<span class="small">Last: <b>${h}</b></span>`:''}<button class="btn sm ${a?'pri':''}" data-start="${id}" data-ex="${ex}">${a?'Start':'Unlock to start'}</button></div>`}).join('')}</div>
+ <h2 style="font-size:28px;margin:36px 0 6px">Build a custom test</h2>
+ <p class="muted">Pick one difficulty for a 25-question test, or practise numericals only.</p>
+ <div class="diff" role="radiogroup" aria-label="Custom test">${[1,2,3,4].map(d=>`<button class="dopt" role="radio" data-custom="d${d}"><div class="dots">${[1,2,3,4].map(k=>`<i class="${k<=d?'f':''}"></i>`).join('')}</div><b>${DNAME[d]}</b><span>25 questions · 30 min</span></button>`).join('')}
+  <button class="dopt" role="radio" data-custom="num"><div class="dots" aria-hidden="true">${ic('calc').replace('<svg','<svg width="18" height="18" style="color:var(--brand)"')}</div><b>Numericals</b><span>${e.num} questions · ${e.num*3/2} min</span></button></div>
+ <div style="margin-top:16px"><button class="btn pri" id="customGo" data-ex="${ex}" disabled>${a?'Choose a test above':'Unlock to build custom tests'}</button></div>
+ <div class="card" style="margin-top:36px"><div class="lockline"><div><b>Not ready to buy?</b><div class="muted small">Try the free 20-question ${e.short} test first.</div></div><button class="btn" data-start="free" data-ex="${ex}">Start free test</button></div></div>
+</div></section>`}
+
+/* ---------- checkout ---------- */
+function checkout(plan){let sel=plan,per=period;const draw=()=>{$('#mbody').innerHTML=`
+ <h3 style="font-size:24px">Get full access</h3><p class="muted small" style="margin-top:6px">One-time payment. No auto-renewal.</p>
+ <div class="opts" role="radiogroup" aria-label="Plan">${['mfd','pms','both'].map(k=>`<button class="radio ${k===sel?'sel':''}" role="radio" aria-checked="${k===sel}" data-plan="${k}"><span>${PLAN_NAME[k]}${k==='both'?' <span class="tag t-brand">Best value</span>':''}</span><b>₹${PRICES[k][per]}</b></button>`).join('')}</div>
+ <div class="toggle" role="group" aria-label="Access period"><button data-per="week" class="${per==='week'?'on':''}">1 week</button><button data-per="month" class="${per==='month'?'on':''}">1 month</button></div>
+ <div class="sum" style="margin-top:16px"><span>Total</span><span>₹${PRICES[sel][per]}</span></div>
+ <p class="muted small">${per==='week'?'7':'30'} days of access to ${PLAN_NAME[sel]}, starting now.</p>
+ <div class="banner">Payments aren't connected in this preview. Use the button below to unlock for testing.</div>
+ <div class="ctas"><button class="btn pri" id="payGo">Unlock for testing</button><button class="btn" id="mClose">Cancel</button></div>`;
+ $('#mbody').querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{sel=b.dataset.plan;draw()});
+ $('#mbody').querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{per=b.dataset.per;draw()});
+ $('#mClose').onclick=closeModal;
+ $('#payGo').onclick=()=>{const a=store.get('access',{});a[sel]=Date.now()+(per==='week'?7:30)*864e5;store.set('access',a);closeModal();route()};
+ };draw();$('#modal').classList.add('on');setTimeout(()=>$('#mbody [data-plan].sel')?.focus(),30)}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ---------- test engine ---------- */
+function build(kind,ex){const all=bank(ex);let qs,title,mins;
+ if(kind==='free'){qs=FREE[ex].map(byId);title='Free practice test';}
+ else if(kind.startsWith('d')){const d=+kind[1];qs=all.filter(q=>q.d===d);title=DNAME[d]+' questions';}
+ else if(kind==='num'){qs=all.filter(q=>q.n);title='Numericals practice';}
+ else{qs=all;title=(kind.startsWith('mini')?'Mini mock ':'Full mock ')+kind.slice(-1);}
+ qs=rnd(qs).map(q=>{const isSt=q.o[0]===ST[0];const ord=isSt?[0,1,2,3]:rnd([0,1,2,3]);return {...q,o:ord.map(i=>q.o[i]),a:ord.indexOf(q.a)}});
+ mins=kind==='free'?24:kind==='num'?Math.ceil(qs.length*1.5):Math.max(5,Math.ceil(qs.length*1.2));
+ return {kind,ex,title,qs,ans:Array(qs.length).fill(null),mark:Array(qs.length).fill(false),seen:Array(qs.length).fill(false),cur:0,end:Date.now()+mins*6e4,mins,start:Date.now()}}
+function startTest(kind,ex){if(kind!=='free'&&!access(ex)){checkout(ex);return}T=build(kind,ex);T.seen[0]=true;location.hash='test';}
+function consoleView(){const e=EX[T.ex];return `
+<div class="ctop"><div class="wrap"><h1>${e.code} · ${esc(T.title)}<small>${T.qs.length} questions · ${e.neg?'−0.10 per wrong answer':'no negative marking'} · answers shown after you submit</small></h1>
+ <div class="timer" id="timer" aria-live="off">--:--</div><button class="btn sm palbtn" id="palToggle">Questions</button><button class="btn pri sm" id="submitBtn">Submit</button></div></div>
+<div class="wrap console">
+ <div class="card" id="sheet"></div>
+ <aside class="card pal" id="pal"><h3>Questions</h3><div class="cnts" id="cnts"></div><div class="cells" id="cells"></div>
+  <div class="legend"><span style="--c:var(--brand);--b:var(--brand)">Answered</span><span style="--c:var(--warnbg);--b:var(--warn)">Skipped</span><span style="--c:var(--card);--b:var(--coral)">Marked</span><span style="--c:var(--card);--b:var(--line)">Not seen</span></div>
+  <button class="btn sm palbtn" style="margin-top:12px;width:100%" id="palClose">Close</button></aside>
+</div>`}
+function drawQ(){const q=T.qs[T.cur],i=T.cur,ch=CHAPTERS[T.ex][q.ch];
+ const parts=q.q.split('\n').map(l=>/^Statement [A-D]:/.test(l)?`<p class="stmt">${esc(l)}</p>`:`<p>${esc(l)}</p>`).join('');
+ $('#sheet').innerHTML=`<div class="qmeta"><span>Question <b>${i+1}</b> of ${T.qs.length}</span><span>Chapter ${q.ch}: ${esc(ch)}</span></div>
+ <div class="qtext">${parts}</div>
+ ${q.o.map((o,k)=>`<button class="opt ${T.ans[i]===k?'sel':''}" data-k="${k}" aria-pressed="${T.ans[i]===k}"><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`).join('')}
+ <div class="picked">${T.ans[i]!==null?`Your answer: <b>${'ABCD'[T.ans[i]]}</b> · tap it again to clear`:'Not answered yet'}</div>
+ <div class="cnav"><button class="btn sm" id="prevB" ${i===0?'disabled':''}>Previous</button><button class="btn sm" id="markB">${T.mark[i]?'Unmark':'Mark for review'}</button><span class="grow"></span><button class="btn pri sm" id="nextB">${i===T.qs.length-1?'Review & submit':(T.ans[i]===null?'Skip':'Next')}</button></div>`;
+ $('#sheet').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;T.ans[i]=T.ans[i]===k?null:k;drawQ()});
+ $('#prevB').onclick=()=>go(i-1);$('#markB').onclick=()=>{T.mark[i]=!T.mark[i];drawQ()};
+ $('#nextB').onclick=()=>i===T.qs.length-1?confirmSubmit():go(i+1);
+ drawPal()}
+function go(i){T.cur=Math.max(0,Math.min(T.qs.length-1,i));T.seen[T.cur]=true;drawQ();$('#pal').classList.remove('open');window.scrollTo({top:0})}
+function drawPal(){const a=T.ans.filter(x=>x!==null).length,s=T.seen.filter((x,i)=>x&&T.ans[i]===null).length,m=T.mark.filter(Boolean).length;
+ $('#cnts').innerHTML=`<div class="cnt">Answered<b>${a}</b></div><div class="cnt">Skipped<b>${s}</b></div><div class="cnt">Marked<b>${m}</b></div><div class="cnt">Not seen<b>${T.qs.length-T.seen.filter(Boolean).length}</b></div>`;
+ $('#cells').innerHTML=T.qs.map((q,i)=>`<button class="cell ${T.ans[i]!==null?'ans':T.seen[i]?'skp':''} ${T.mark[i]?'mrk':''} ${i===T.cur?'cur':''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join('');
+ $('#cells').querySelectorAll('.cell').forEach(c=>c.onclick=()=>go(+c.dataset.i))}
+function confirmSubmit(){const un=T.ans.filter(x=>x===null).length,m=T.mark.filter(Boolean).length;
+ $('#mbody').innerHTML=`<h3 style="font-size:24px">Submit your test?</h3><p class="muted" style="margin:10px 0 16px">${un?`<b>${un}</b> question${un>1?'s are':' is'} unanswered. `:'All questions answered. '}${m?`<b>${m}</b> marked for review. `:''}You can't change answers after submitting.</p><div class="ctas"><button class="btn pri" id="yesSub">Submit test</button><button class="btn" id="mClose">Keep going</button></div>`;
+ $('#modal').classList.add('on');$('#mClose').onclick=closeModal;$('#yesSub').onclick=()=>{closeModal();finish()}}
+function timerTick(){if(!T||!$('#timer'))return;const left=Math.max(0,T.end-Date.now()),s=Math.round(left/1e3);
+ $('#timer').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;$('#timer').classList.toggle('low',s<300);if(left<=0)finish()}
+function finish(){if(!T)return;clearInterval(tick);const e=EX[T.ex];let c=0,w=0,sk=0;const chs={},ds={};
+ T.qs.forEach((q,i)=>{const r=T.ans[i]===null?'s':T.ans[i]===q.a?'c':'w';r==='c'?c++:r==='w'?w++:sk++;
+  (chs[q.ch]=chs[q.ch]||{t:0,c:0,w:0,s:0})[r==='c'?'c':r==='w'?'w':'s']++;chs[q.ch].t++;(ds[q.d]=ds[q.d]||{t:0,c:0}).t++;if(r==='c')ds[q.d].c++});
+ const n=T.qs.length,neg=+(w*e.neg).toFixed(2),net=+(c-neg).toFixed(2),pct=Math.round(net/n*1000)/10;
+ R={...T,c,w,sk,neg,net,pct,chs,ds,taken:Math.min(T.mins*60,Math.round((Date.now()-T.start)/1e3)),pass:pct>=e.pass};
+ const h=store.get('hist',{});h[(T.kind==='free'?'free-'+T.ex:T.ex+'-'+T.kind)]={net,total:n,pct};store.set('hist',h);T=null;location.hash='results'}
+function resultsView(){const e=EX[R.ex],n=R.qs.length;
+ const rows=Object.keys(R.chs).map(Number).sort((a,b)=>a-b).map(ch=>{const x=R.chs[ch],p=x.c/x.t;return {ch,...x,p}});
+ const weak=rows.filter(r=>r.w+r.s>0).sort((a,b)=>a.p-b.p||b.t-a.t).slice(0,3);
+ const tag=p=>p>=.75?'<span class="tag t-ok">Strong</span>':p>=.5?'<span class="tag t-warn">Review</span>':'<span class="tag t-bad">Revise</span>';
+ const mm=Math.floor(R.taken/60),ss=R.taken%60;
+ return `<section class="band" style="padding-top:28px"><div class="wrap">
+ <div class="card rhero">${ring(Math.max(0,R.pct)/100,R.pass?'var(--ok)':'var(--bad)',String(R.net),'out of '+n)}
+  <div><span class="tag ${R.pass?'t-ok':'t-bad'}">${R.pass?'Pass':'Below the pass mark'} · ${R.pct}% (pass mark ${e.pass}%)</span>
+   <h1 style="font-size:clamp(28px,3.6vw,40px);margin:10px 0 4px">${e.code} · ${esc(R.title)}</h1>
+   <p class="muted" style="margin:0">${e.neg?`${R.c} correct − ${R.neg} negative marking (${R.w} wrong × 0.10) = <b>${R.net}</b>`:`${R.c} correct out of ${n}, no negative marking`}</p>
+   <div class="kpis"><div class="kpi"><b>${R.c}</b><span>correct</span></div><div class="kpi"><b>${R.w}</b><span>wrong</span></div><div class="kpi"><b>${R.sk}</b><span>skipped</span></div><div class="kpi"><b>${mm}:${String(ss).padStart(2,'0')}</b><span>time taken of ${R.mins}:00</span></div></div></div></div>
+ ${R.kind==='free'&&!access(R.ex)?`<div class="banner" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>Full access adds 6 mocks, difficulty sets and numericals practice for ${e.short}.</span><button class="btn pri sm" data-buy="${R.ex}">Unlock from ₹199</button></div>`:''}
+ <div class="sec card"><h2>Chapter by chapter</h2><div class="scroll"><table><thead><tr><th>Chapter</th><th class="n">Score</th><th class="acc">Accuracy</th><th>Status</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td>${r.ch}. ${esc(CHAPTERS[R.ex][r.ch])}</td><td class="n">${r.c} / ${r.t}</td><td class="acc"><div class="bar" style="min-width:90px"><i style="width:${r.p*100}%;background:${barCol(r.p)}"></i></div></td><td>${tag(r.p)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="g2 sec">
+  <div class="card"><h2>What to revise next</h2>${weak.length?`<ol class="focus" style="padding-left:20px;margin:0">${weak.map(r=>{const pages=[...new Set(R.qs.filter((q,i)=>q.ch===r.ch&&R.ans[i]!==q.a).map(q=>q.pg))].sort((a,b)=>parseInt(a.replace(/\D+/,''))-parseInt(b.replace(/\D+/,'')));return `<li><b>Chapter ${r.ch}: ${esc(CHAPTERS[R.ex][r.ch])} · ${Math.round(r.p*100)}%</b><span class="muted">Read ${pages.join(', ')} of the workbook, then the whole chapter (${CH_PAGES[R.ex][r.ch]}).</span></li>`}).join('')}</ol>`:'<p>Nothing to revise from this test. Try a harder set.</p>'}
+   <p class="muted small" style="margin:8px 0 0">Page numbers refer to the ${e.wb}.</p></div>
+  <div class="card"><h2>By difficulty</h2>${[1,2,3,4].filter(d=>R.ds[d]).map(d=>{const x=R.ds[d],p=x.c/x.t;return `<div class="demo"><div class="row" style="grid-template-columns:6.5em minmax(0,1fr) 3.4em"><span>${DNAME[d]}</span><div class="bar"><i style="width:${p*100}%;background:${barCol(p)}"></i></div><b style="text-align:right">${x.c}/${x.t}</b></div></div>`}).join('')}
+   <div class="rank" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"><svg width="44" height="44" viewBox="0 0 32 32" style="color:var(--soft)">${icons.people}</svg><div><b>Where you rank</b><div class="muted small">Your percentile appears once 100 people have taken this test. We only show real comparisons, never estimates.</div></div></div></div>
+ </div>
+ <div class="sec"><h2>Review your answers</h2><div class="filters" id="flt">${[['all','All '+n],['w','Wrong '+R.w],['s','Skipped '+R.sk],['c','Correct '+R.c]].map(([k,l],i)=>`<button class="btn sm ${i===0?'on':''}" data-f="${k}">${l}</button>`).join('')}</div><div id="rvl"></div></div>
+ <div class="ctas sec"><button class="btn pri" data-start="${R.kind}" data-ex="${R.ex}">Retake this test</button><a class="btn" href="#${R.ex}">Back to ${e.short} tests</a></div>
+</div></section>`}
+function drawReview(f){$('#rvl').innerHTML=R.qs.map((q,i)=>{const r=R.ans[i]===null?'s':R.ans[i]===q.a?'c':'w';if(f!=='all'&&f!==r)return '';
+ const parts=q.q.split('\n').map(l=>`<p style="margin:0 0 6px">${esc(l)}</p>`).join('');
+ return `<div class="card rv"><div class="qmeta"><span>Q${i+1} · Chapter ${q.ch} · ${DNAME[q.d]}${q.n?' · Numerical':''}</span><span class="tag ${r==='c'?'t-ok':r==='w'?'t-bad':'t-warn'}">${r==='c'?'Correct':r==='w'?'Wrong':'Skipped'}</span></div>${parts}
+ ${q.o.map((o,k)=>`<div class="o ${k===q.a?'ok':k===R.ans[i]?'bad':''}">${'ABCD'[k]}. ${esc(o)}${k===q.a?' · correct answer':k===R.ans[i]?' · your answer':''}</div>`).join('')}
+ <div class="ex">${esc(q.e)}<div class="muted small" style="margin-top:6px">Workbook: ${esc(q.pg)}</div></div></div>`}).join('')||'<p class="muted">No questions in this group.</p>'}
+
+/* ---------- router ---------- */
+function route(){const h=location.hash.slice(1)||'home';clearInterval(tick);closeModal();
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===h));
+ $('#hd').classList.toggle('hide',h==='test');
+ if(h==='test'&&T){app.innerHTML=consoleView();drawQ();timerTick();tick=setInterval(timerTick,1000);
+  $('#submitBtn').onclick=confirmSubmit;$('#palToggle').onclick=()=>$('#pal').classList.add('open');$('#palClose').onclick=()=>$('#pal').classList.remove('open');}
+ else if(h==='results'&&R){app.innerHTML=resultsView();drawReview('all');$('#flt').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#flt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawReview(b.dataset.f)});}
+ else if(h==='pms'||h==='mfd')app.innerHTML=examPage(h);
+ else if(h==='practice')app.innerHTML=practice();
+ else{app.innerHTML=home();if(h==='pricing')setTimeout(()=>$('#pricing').scrollIntoView(),0);else if(h!=='home'&&h!=='test'&&h!=='results')location.hash='';}
+ if(h!=='pricing')window.scrollTo(0,0)}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.period){period=b.dataset.period;const s=window.scrollY;app.querySelector('#pricing').outerHTML=pricing();window.scrollTo(0,s);return}
+ if(b.dataset.buy){checkout(b.dataset.buy);return}
+ if(b.dataset.start){startTest(b.dataset.start,b.dataset.ex);return}
+ if(b.dataset.custom){app.querySelectorAll('.dopt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});const g=$('#customGo'),ex=g.dataset.ex;
+  if(access(ex)){g.disabled=false;g.dataset.kind=b.dataset.custom;g.textContent='Start '+b.querySelector('b').textContent.toLowerCase()+' test'}else{g.disabled=false;g.textContent='Unlock to build custom tests';g.dataset.kind=''}return}
+ if(b.id==='customGo'){b.dataset.kind?startTest(b.dataset.kind,b.dataset.ex):checkout(b.dataset.ex)}});
+addEventListener('hashchange',route);
+window.addEventListener('beforeunload',e=>{if(T){e.preventDefault();e.returnValue=''}});
+route();
+}
+</script>
+</body>
+</html>
