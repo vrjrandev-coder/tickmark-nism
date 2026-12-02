@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test screen phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0}button{font:inherit;cursor:pointer}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;font-family:Karla,system-ui,sans-serif;color:#13172b;background:#f6f5f1;display:flex;flex-direction:column;position:relative;overflow:hidden">
+ <div style="background:#13172b;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px">
+  <button aria-label="Back" style="width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:17px">←</button>
+  <b style="flex:1;font-size:15px">XXI-A · Full mock 2</b>
+  <span style="font-weight:800;font-size:19px;padding:3px 10px;border-radius:9px;background:rgba(255,255,255,.12)">1:42:18</span>
+ </div>
+ <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:14px;color:#454b66">
+  <span>Question <b style="color:#13172b">{{ qn }}</b> of 100 · Ch 10</span>
+  <button onClick="{{ toggle }}" style="padding:7px 12px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700;font-size:13px;color:#13172b">All questions</button>
+ </div>
+
+ <div style="flex:1;overflow:auto;padding:0 14px">
+  <p style="margin:0 0 8px;font-size:16.5px;font-weight:500;line-height:1.45">Consider the following statements on the Sharpe and Treynor ratios:</p>
+  <p style="margin:0 0 6px;background:#efeee8;border-radius:9px;padding:7px 10px;font-size:15px;line-height:1.4">A: For a fully diversified portfolio, both give the same ranking.</p>
+  <p style="margin:0 0 12px;background:#efeee8;border-radius:9px;padding:7px 10px;font-size:15px;line-height:1.4">B: A poorly diversified portfolio may rank higher on Treynor than Sharpe.</p>
+  <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+   <button onClick="{{ o.pick }}" style="{{ o.style }}"><span style="{{ o.keyStyle }}">{{ o.k }}</span><span>{{ o.t }}</span></button>
+  </sc-for>
+  <button style="background:none;border:0;padding:6px 0;color:#454b66;font-size:14px;text-decoration:underline">Report a question</button>
+ </div>
+
+ <div style="border-top:1px solid #e2e0d8;background:#fff;padding:10px 14px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+  <button style="min-height:46px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700;font-size:14px">Mark</button>
+  <button onClick="{{ next }}" style="min-height:46px;border-radius:999px;border:1.5px solid #a35d00;background:#fff2de;color:#a35d00;font-weight:700;font-size:14px">Skip</button>
+  <button onClick="{{ next }}" style="min-height:46px;border-radius:999px;border:0;background:#3b3fd8;color:#fff;font-weight:700;font-size:14px">Next</button>
+ </div>
+
+ <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -20px 40px rgba(0,0,0,.18);padding:18px 16px 22px">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><b style="font-size:17px">All questions</b><button onClick="{{ toggle }}" style="padding:7px 12px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700;font-size:13px">Close</button></div>
+   <div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px">
+    <sc-for list="{{ cells }}" as="c" hint-placeholder-count="32"><span style="{{ c.style }}">{{ c.label }}</span></sc-for>
+   </div>
+   <p style="margin:12px 0 14px;font-size:13px;color:#454b66">Green ✓ answered · yellow skipped · red ring marked · white not seen</p>
+   <button style="width:100%;min-height:46px;border-radius:999px;border:0;background:#13172b;color:#fff;font-weight:700">Submit test</button>
+  </div>
+ </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={open:false,sel:2,qi:0};}
+  renderVals(){
+    const sel=this.state.sel;
+    const opts=['Only Statement A','Only Statement B','Both A and B','Neither A nor B'].map((t,k)=>{const on=sel===k;return {k:'ABCD'[k],t,
+      style:'display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 12px;margin:0 0 8px;border-radius:13px;font-size:15.5px;min-height:48px;'+(on?'border:2.5px solid #3b3fd8;background:#e9e9ff;font-weight:600':'border:1.5px solid #e2e0d8;background:#fff'),
+      keyStyle:'flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;'+(on?'background:#3b3fd8;color:#fff':'border:2px solid #e2e0d8'),
+      pick:()=>this.setState({sel:on?null:k})}});
+    const st={1:'a',2:'a',3:'s',4:'a',5:'a',6:'a',7:'s',8:'a',9:'a',10:'a',11:'a',12:'a',13:'a'};
+    const cells=Array.from({length:32},(_,i)=>{const n=i+1,s=n===14?'cur':st[n]||'n';
+      let b='aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:700;';
+      if(s==='a')b+='background:#1f8f57;color:#fff;';else if(s==='s')b+='background:#fff2de;border:1.5px solid #a35d00;color:#a35d00;';else if(s==='cur')b+='border:2px solid #13172b;';else b+='border:1.5px solid #e2e0d8;color:#454b66;';
+      if(n===6)b+='box-shadow:0 0 0 2.5px #e8492b;';
+      return {style:b,label:s==='a'?'✓'+n:String(n)}});
+    return {opts,cells,qn:14+this.state.qi,next:()=>this.setState({qi:this.state.qi+1,sel:null}),open:this.state.open,toggle:()=>this.setState({open:!this.state.open})};
+  }
+}
+</script>
+</body>
+</html>

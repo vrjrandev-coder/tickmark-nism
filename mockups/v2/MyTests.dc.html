@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in and My tests</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f6f5f1}a{color:#3b3fd8}a:hover{color:#2a2db0}button{font:inherit;cursor:pointer}</style>
+</helmet>
+<div style="font-family:Karla,system-ui,sans-serif;color:#13172b;background:#f6f5f1;min-height:100%">
+<header style="border-bottom:1px solid #e2e0d8;background:#f6f5f1">
+ <div style="max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+  <a href="Main.dc.html" aria-label="Back" style="width:40px;height:40px;border-radius:50%;border:1.5px solid #e2e0d8;background:#fff;display:grid;place-items:center;text-decoration:none;color:#13172b;font-size:18px">←</a>
+  <a href="Main.dc.html" style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:#13172b;text-decoration:none;margin-right:auto"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#3b3fd8"/><path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tickmark</a>
+  <a href="#" style="padding:10px 16px;font-weight:700;color:#fff;text-decoration:none;border-radius:999px;background:#13172b">My tests</a>
+  <span aria-label="Account" style="width:40px;height:40px;border-radius:50%;background:#e9e9ff;color:#3b3fd8;display:grid;place-items:center;font-weight:800">V</span>
+ </div>
+</header>
+
+<div style="max-width:1180px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+ <div style="flex:1 1 340px;max-width:400px;min-width:0">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:700;color:#5b6178">Step 1 · Sign in (shown as a pop-up)</p>
+  <div style="background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:28px;box-shadow:0 30px 60px -30px rgba(20,24,60,.35)">
+   <h2 style="margin:0 0 6px;font-size:26px;font-weight:800">Log in or sign up</h2>
+   <p style="margin:0 0 18px;color:#5b6178;font-size:15px">No password needed. We'll email you a 6-digit code.</p>
+   <label for="em" style="font-weight:700;font-size:14px">Email</label>
+   <input id="em" value="viraj@example.com" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 14px;padding:12px 14px;font:inherit;font-size:16px;border:1.5px solid #e2e0d8;border-radius:12px">
+   <label for="code" style="font-weight:700;font-size:14px">6-digit code</label>
+   <input id="code" value="4 8 2 0 1 7" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 18px;padding:12px 14px;font:inherit;font-size:18px;letter-spacing:.2em;border:1.5px solid #3b3fd8;border-radius:12px">
+   <a href="#" style="display:block;text-align:center;padding:13px;border-radius:999px;background:#3b3fd8;color:#fff;font-weight:700;text-decoration:none">Continue</a>
+   <div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:#5b6178;font-size:14px"><span style="flex:1;height:1px;background:#e2e0d8"></span>or<span style="flex:1;height:1px;background:#e2e0d8"></span></div>
+   <a href="#" style="display:block;text-align:center;padding:12px;border-radius:999px;border:1.5px solid #e2e0d8;color:#13172b;font-weight:700;text-decoration:none">Continue with Google</a>
+   <p style="margin:14px 0 0;font-size:13px;color:#5b6178">By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy policy</a>.</p>
+  </div>
+ </div>
+
+ <div style="flex:999 1 560px;min-width:0">
+  <p style="margin:0 0 10px;font-size:14px;font-weight:700;color:#5b6178">Step 2 · Your portal after signing in</p>
+  <h1 style="margin:0 0 6px;font-size:40px;font-weight:800;letter-spacing:-.02em">My tests</h1>
+  <p style="margin:0 0 22px;color:#5b6178">Hi Viraj. Pick up where you left off.</p>
+
+  <div style="background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:22px;margin-bottom:14px">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+    <div><span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e9e9ff;color:#3b3fd8">NISM XXI-A</span><h3 style="margin:8px 0 2px;font-size:22px">PMS Distributors</h3><span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e3f4ea;color:#137a4b">Active until 1 Jan · 30 days left</span></div>
+    <a href="Dashboard.dc.html" style="padding:11px 18px;border-radius:999px;background:#3b3fd8;color:#fff;font-weight:700;text-decoration:none">Continue</a>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px">
+    <div style="background:#f6f5f1;border-radius:12px;padding:12px"><b style="font-size:22px">3 of 6</b><br><span style="font-size:13px;color:#5b6178">mocks done</span></div>
+    <div style="background:#f6f5f1;border-radius:12px;padding:12px"><b style="font-size:22px">68.4%</b><br><span style="font-size:13px;color:#5b6178">latest mock score</span></div>
+    <div style="background:#f6f5f1;border-radius:12px;padding:12px"><b style="font-size:22px">Ch 10</b><br><span style="font-size:13px;color:#5b6178">weakest chapter</span></div>
+   </div>
+   <div style="margin-top:14px;height:8px;border-radius:6px;background:#efeee8;overflow:hidden"><div style="height:100%;width:50%;background:#3b3fd8;border-radius:6px"></div></div>
+   <p style="margin:8px 0 0;font-size:13px;color:#5b6178">Finish 3 more mocks to unlock your personal revision test.</p>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:22px;margin-bottom:14px">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+    <div><span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e9e9ff;color:#3b3fd8">NISM V-A</span><h3 style="margin:8px 0 2px;font-size:22px">Mutual Fund Distributors</h3><span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#efeee8;color:#5b6178">Expired 20 Nov · results still visible</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="Results.dc.html" style="padding:11px 16px;border-radius:999px;border:1.5px solid #e2e0d8;color:#13172b;font-weight:700;text-decoration:none">View past results</a><a href="Main.dc.html" style="padding:11px 16px;border-radius:999px;background:#13172b;color:#fff;font-weight:700;text-decoration:none">Renew from ₹199</a></div>
+   </div>
+  </div>
+
+  <div style="border:1.5px dashed #e2e0d8;border-radius:20px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+   <div><b style="font-size:18px">Add the other exam and save</b><p style="margin:4px 0 0;color:#5b6178;font-size:15px">The bundle gives you both exams for ₹499 a month.</p></div>
+   <a href="Main.dc.html" style="padding:11px 16px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;color:#13172b;font-weight:700;text-decoration:none">See plans</a>
+  </div>
+ </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

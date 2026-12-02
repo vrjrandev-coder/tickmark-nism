@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tickmark homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f5f1}
+a{color:#3b3fd8}a:hover{color:#2a2db0}
+button{font:inherit;cursor:pointer}
+details summary{cursor:pointer}
+</style>
+</helmet>
+<div style="font-family:Karla,system-ui,sans-serif;color:#13172b;background:#f6f5f1;min-height:100%">
+
+<header style="position:sticky;top:0;z-index:5;background:rgba(246,245,241,.94);border-bottom:1px solid #e2e0d8">
+ <div style="max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+  <a href="#" style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:#13172b;text-decoration:none;margin-right:auto">
+   <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#3b3fd8"/><path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tickmark</a>
+  <nav style="display:flex;gap:4px;flex-wrap:wrap;font-weight:600;font-size:16px">
+   <a href="ExamLocked.dc.html" style="padding:8px 12px;color:#13172b;text-decoration:none">NISM V-A</a>
+   <a href="ExamLocked.dc.html" style="padding:8px 12px;color:#13172b;text-decoration:none">NISM XXI-A</a>
+   <a href="#pricing" style="padding:8px 12px;color:#13172b;text-decoration:none">Pricing</a>
+   <a href="#faq" style="padding:8px 12px;color:#13172b;text-decoration:none">FAQs</a>
+   <a href="#contact" style="padding:8px 12px;color:#13172b;text-decoration:none">Contact us</a>
+  </nav>
+  <a href="MyTests.dc.html" style="padding:10px 16px;font-weight:700;color:#13172b;text-decoration:none;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff">Log in</a>
+  <a href="MyTests.dc.html" style="padding:10px 18px;font-weight:700;color:#fff;text-decoration:none;border-radius:999px;background:#3b3fd8">Sign up</a>
+ </div>
+</header>
+
+<section style="max-width:1180px;margin:0 auto;padding:64px 24px 72px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+ <div style="flex:1 1 420px;min-width:0">
+  <h1 style="margin:0;font-size:54px;line-height:1.05;font-weight:800;letter-spacing:-.02em">NISM mock exams that show you exactly what to revise</h1>
+  <p style="font-size:19px;color:#454b66;margin:20px 0 26px;line-height:1.55">Exam-style practice tests for NISM V-A (Mutual Fund Distributors) and XXI-A (PMS Distributors). See your score chapter by chapter, with the workbook pages to go back to, and choose how hard you want the questions.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#pricing" style="padding:13px 22px;border-radius:999px;background:#13172b;color:#fff;font-weight:700;text-decoration:none">See plans</a><a href="#exams" style="padding:13px 22px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;color:#13172b;font-weight:700;text-decoration:none">Explore the exams</a></div>
+  <p style="font-size:14px;color:#454b66;margin:18px 0 0">Free 20-question test · no sign-up needed · full results</p>
+ </div>
+
+ <div style="flex:1 1 440px;min-width:0;background:#fff;border:1px solid #e2e0d8;border-radius:22px;box-shadow:0 30px 60px -30px rgba(20,24,60,.35);padding:26px;min-height:470px;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-26px -26px 18px;padding:14px 26px;background:#0f8f9b;color:#fff;border-radius:22px 22px 0 0">
+   <b style="font-size:19px;display:flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0f8f9b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Free practice test</b>
+   <sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff">{{badge}}</span></sc-if>
+  </div>
+
+  <sc-if value="{{ isPick }}" hint-placeholder-val="{{ true }}">
+   <p style="margin:0 0 16px;color:#454b66;font-size:16px">20 questions · 24 minutes · every chapter, easy to very hard. Pick an exam to start right here.</p>
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <button onClick="{{ startMfd }}" style="text-align:left;border:1.5px solid #e2e0d8;background:#f6f5f1;border-radius:16px;padding:18px;min-height:150px">
+     <span style="font-size:13px;font-weight:700;color:#3b3fd8">NISM V-A</span><br><b style="font-size:20px">Mutual Fund Distributors</b><br><span style="font-size:14px;color:#454b66">No negative marking</span><br><span style="display:inline-block;margin-top:12px;padding:8px 14px;border-radius:999px;background:#3b3fd8;color:#fff;font-weight:700;font-size:14px">Start MFD test</span>
+    </button>
+    <button onClick="{{ startPms }}" style="text-align:left;border:1.5px solid #e2e0d8;background:#f6f5f1;border-radius:16px;padding:18px;min-height:150px">
+     <span style="font-size:13px;font-weight:700;color:#3b3fd8">NISM XXI-A</span><br><b style="font-size:20px">PMS Distributors</b><br><span style="font-size:14px;color:#454b66">−0.10 per wrong answer</span><br><span style="display:inline-block;margin-top:12px;padding:8px 14px;border-radius:999px;background:#3b3fd8;color:#fff;font-weight:700;font-size:14px">Start PMS test</span>
+    </button>
+   </div>
+   <p style="margin:16px 0 0;font-size:14px;color:#454b66">For this demo, tap Next to move through, or jump to the end and submit to see results. After submitting you see your score, chapter breakdown, pages to revise and every explanation. Then try the other exam.</p>
+  </sc-if>
+
+  <sc-if value="{{ isQ }}" hint-placeholder-val="{{ false }}">
+   <div style="display:flex;justify-content:space-between;font-size:14px;color:#454b66;margin-bottom:8px"><span>Question <b style="color:#13172b">{{ qn }}</b> of 20 · {{ qch }}</span><span style="font-weight:800;color:#13172b">17:42</span></div>
+   <div style="height:6px;border-radius:4px;background:#e0f3f5;margin-bottom:12px;overflow:hidden"><div style="{{ qbar }}"></div></div>
+   <p style="margin:0 0 14px;font-size:17px;font-weight:500;line-height:1.5">{{ qtext }}</p>
+   <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+    <button onClick="{{ o.pick }}" style="{{ o.style }}"><span style="{{ o.keyStyle }}">{{ o.k }}</span><span>{{ o.t }}</span></button>
+   </sc-for>
+   <div style="display:flex;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap;align-items:center">
+    <button onClick="{{ qprev }}" style="padding:9px 14px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700;font-size:14px">Previous</button>
+    <button onClick="{{ qskip }}" style="padding:9px 14px;border-radius:999px;border:1.5px solid #a35d00;background:#fff2de;color:#a35d00;font-weight:700;font-size:14px">Skip</button>
+    <button onClick="{{ qnext }}" style="margin-left:auto;padding:9px 18px;border-radius:999px;border:0;background:#3b3fd8;color:#fff;font-weight:700;font-size:14px">{{ qnextLabel }}</button>
+   </div>
+   <button onClick="{{ demoSubmit }}" style="align-self:flex-end;margin-top:8px;background:none;border:0;color:#0f8f9b;font-weight:700;font-size:13px;text-decoration:underline">Demo only: jump to results</button>
+  </sc-if>
+
+  <sc-if value="{{ isR1 }}" hint-placeholder-val="{{ false }}">
+   <div style="display:flex;gap:22px;align-items:center;margin:6px 0 16px">
+    <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Score 13.4 out of 20"><circle cx="60" cy="60" r="52" fill="none" stroke="#efeee8" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#137a4b" stroke-width="12" stroke-linecap="round" stroke-dasharray="219 327" transform="rotate(-90 60 60)"/><text x="60" y="63" text-anchor="middle" font-size="25" font-weight="800" fill="#13172b" font-family="Karla">13.4</text><text x="60" y="83" text-anchor="middle" font-size="12" fill="#454b66" font-family="Karla">out of 20</text></svg>
+    <div><span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e3f4ea;color:#137a4b">Pass · 67% (pass mark 60%)</span><h3 style="margin:10px 0 4px;font-size:22px">Nice start</h3><p style="margin:0;color:#454b66;font-size:15px">14 correct · 6 wrong · 0 skipped · −0.6 negative marking</p></div>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+    <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">4/4</b><br><span style="font-size:13px;color:#454b66">Easy</span></div>
+    <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">5/6</b><br><span style="font-size:13px;color:#454b66">Medium</span></div>
+    <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">3/6</b><br><span style="font-size:13px;color:#454b66">Hard</span></div>
+    <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">2/4</b><br><span style="font-size:13px;color:#454b66">Very hard</span></div>
+   </div>
+  </sc-if>
+
+  <sc-if value="{{ isR2 }}" hint-placeholder-val="{{ false }}">
+   <h3 style="margin:0 0 12px;font-size:20px">Chapter by chapter</h3>
+   <sc-for list="{{ chapters }}" as="c" hint-placeholder-count="6">
+    <div style="display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14.5px;margin:8px 0"><span>{{ c.n }}</span><div style="height:10px;border-radius:6px;background:#efeee8;overflow:hidden"><div style="{{ c.bar }}"></div></div><b style="text-align:right">{{ c.s }}</b></div>
+   </sc-for>
+  </sc-if>
+
+  <sc-if value="{{ isR3 }}" hint-placeholder-val="{{ false }}">
+   <h3 style="margin:0 0 6px;font-size:20px">Stop revising everything</h3>
+   <p style="margin:0 0 14px;color:#454b66;font-size:15px">Your weakest chapters, and the exact workbook pages to spend time on:</p>
+   <ol style="margin:0;padding-left:20px;line-height:1.5">
+    <li style="margin-bottom:10px"><b>Ch 10 · Performance measurement · 33%</b><br><span style="color:#454b66">Read pp. 135–136 (TWRR) and p. 143 (Sharpe vs Treynor)</span></li>
+    <li style="margin-bottom:10px"><b>Ch 8 · Operational aspects · 50%</b><br><span style="color:#454b66">Read pp. 112–113 (high water mark fees)</span></li>
+    <li><b>Ch 4 · Fixed income · 50%</b><br><span style="color:#454b66">Read pp. 66–67 (modified duration)</span></li>
+   </ol>
+  </sc-if>
+
+  <sc-if value="{{ isR4 }}" hint-placeholder-val="{{ false }}">
+   <h3 style="margin:0 0 10px;font-size:20px">Every answer, explained</h3>
+   <p style="margin:0 0 10px;font-size:15px">Q7 · Calculate the maximum exit load after 26 months…</p>
+   <div style="padding:8px 12px;border-radius:10px;margin:5px 0;border:1.5px solid #137a4b;background:#e3f4ea;color:#137a4b;font-weight:700;font-size:15px">C. ₹75,000 · correct answer</div>
+   <div style="padding:8px 12px;border-radius:10px;margin:5px 0;border:1.5px solid #b42318;background:#fdeceb;color:#b42318;font-weight:700;font-size:15px">B. ₹1,50,000 · your answer</div>
+   <div style="background:#efeee8;border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:8px">26 months is the third year, so the cap is 1% of the amount redeemed: 1% × ₹75 lakh. Excel: =7500000*1%<br><span style="color:#454b66;font-size:13px">Workbook: p. 112 · 19 more questions to review</span></div>
+  </sc-if>
+
+  <sc-if value="{{ isR5 }}" hint-placeholder-val="{{ false }}">
+   <h3 style="margin:0 0 8px;font-size:22px">Now try the other free test</h3>
+   <p style="margin:0 0 16px;color:#454b66;font-size:15px">You've seen how Tickmark works for PMS. Take the 20-question MFD test next, or unlock all 600+ questions.</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button onClick="{{ startMfd }}" style="padding:12px 18px;border-radius:999px;border:0;background:#3b3fd8;color:#fff;font-weight:700">Start MFD free test</button><a href="#pricing" style="padding:12px 18px;border-radius:999px;border:1.5px solid #e2e0d8;color:#13172b;font-weight:700;text-decoration:none">See plans from ₹199</a></div>
+   <p style="margin:18px 0 0;font-size:14px;color:#454b66"><a href="MyTests.dc.html">Sign up</a> to save this result.</p>
+  </sc-if>
+
+  <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+   <div style="display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid #e2e0d8">
+    <button onClick="{{ prev }}" aria-label="Previous" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #e2e0d8;background:#fff;font-size:18px">←</button>
+    <span style="flex:1;text-align:center;font-size:14px;color:#454b66">{{ slideLabel }}</span>
+    <button onClick="{{ next }}" aria-label="Next" style="width:44px;height:44px;border-radius:50%;border:0;background:#3b3fd8;color:#fff;font-size:18px">→</button>
+   </div>
+  </sc-if>
+ </div>
+</section>
+
+<section style="background:#eef0ff;border-block:1px solid #dfe1fb"><div style="max-width:1180px;margin:0 auto;padding:64px 24px">
+ <h2 style="margin:0 0 28px;font-size:36px;font-weight:800;letter-spacing:-.02em">Built to be better than the practice sites you've used</h2>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px">
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V12M12 26V6M19 26v-9M26 26V15" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span><b style="font-size:19px">Chapter-by-chapter score</b><p style="margin:6px 0 0;color:#454b66">Every result breaks your score down by chapter, so your weakest areas are obvious at a glance.</p></div>
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1v18c-4-2.5-8-2.5-12-1zM28 7c-4-1.5-8-1.5-12 1v18c4-2.5 8-2.5 12-1z" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></span><b style="font-size:19px">Stop revising everything</b><p style="margin:6px 0 0;color:#454b66">Your practice tests reveal your weaker chapters and point you to the exact workbook pages to spend more time on.</p></div>
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M16 17l6-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><b style="font-size:19px">Difficulty you choose</b><p style="margin:6px 0 0;color:#454b66">Build a 25-question test of only easy, medium, hard or very hard questions.</p></div>
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="3" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M10 9h12M11 16h2M19 16h2M11 22h2M19 22h2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><b style="font-size:19px">Numericals-only practice</b><p style="margin:6px 0 0;color:#454b66">A dedicated set of calculation questions, with the Excel formula in every explanation.</p></div>
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="11" stroke="currentColor" stroke-width="2.6" fill="none"/><path d="M16 11v6l4 3M12 3h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span><b style="font-size:19px">Real exam conditions</b><p style="margin:6px 0 0;color:#454b66">Live timed tests. Skip questions anytime, and get your final score when you submit.</p></div>
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="4.5" stroke="currentColor" stroke-width="2.6" fill="none"/><circle cx="22" cy="12" r="3.5" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M3 27c1-5 4-8 8-8s7 3 8 8M19 20c4 0 7 2 8 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></span><b style="font-size:19px">Where you rank</b><p style="margin:6px 0 0;color:#454b66">See how your score compares with everyone else who has taken the same test.</p></div>
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h12l6 6v20H8z" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M12 15h10M12 20h10M12 25h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><b style="font-size:19px">Chapter summaries</b><p style="margin:6px 0 0;color:#454b66">Concise, downloadable notes for every chapter, written to match the latest workbook.</p></div>
+  <div><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e0f3f5;color:#0f8f9b;margin-bottom:12px"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 12a10 10 0 1 0 1 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 5v7h-7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b style="font-size:19px">A revision test made for you</b><p style="margin:6px 0 0;color:#454b66">Finish all six mocks and get a 50-question test built from the concepts you keep missing.</p></div>
+ </div>
+</div></section>
+
+<section id="exams" style="max-width:1180px;margin:0 auto;padding:64px 24px">
+ <h2 style="margin:0 0 24px;font-size:36px;font-weight:800;letter-spacing:-.02em">Choose your exam</h2>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:18px">
+  <sc-for list="{{ exams }}" as="e" hint-placeholder-count="2">
+   <div style="background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:26px">
+    <span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e9e9ff;color:#3b3fd8">{{ e.code }}</span>
+    <h3 style="margin:10px 0 4px;font-size:24px">{{ e.name }}</h3>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0">
+     <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px;color:#3b3fd8">100</b><br><span style="font-size:13px;color:#454b66">questions</span></div>
+     <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">2 hrs</b><br><span style="font-size:13px;color:#454b66">duration</span></div>
+     <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">{{ e.pass }}</b><br><span style="font-size:13px;color:#454b66">to pass</span></div>
+     <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">{{ e.neg }}</b><br><span style="font-size:13px;color:#454b66">negative marking</span></div>
+    </div>
+    <p style="color:#454b66;margin:0 0 16px">3 mini mocks · 3 full mocks · 4 difficulty sets · {{ e.num }} · personal revision test · chapter summaries</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b>From ₹199 a week</b><a href="ExamLocked.dc.html" style="padding:10px 16px;border-radius:999px;background:#3b3fd8;color:#fff;font-weight:700;text-decoration:none">View tests</a></div>
+    <div style="margin-top:16px;padding:14px;border-radius:14px;background:#f6f5f1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+     <span style="font-size:15px"><b>Not ready to buy?</b> Try the free 20-question test and download the Chapter 1 summary free.</span>
+     <span style="display:flex;gap:8px"><button style="padding:8px 14px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700;font-size:14px">Free test</button><button style="padding:8px 14px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700;font-size:14px">Chapter 1 PDF</button></span>
+    </div>
+   </div>
+  </sc-for>
+ </div>
+ <p style="color:#454b66;font-size:14px;margin:14px 0 0">More NISM series coming soon.</p>
+</section>
+
+<section id="pricing" style="max-width:1180px;margin:0 auto;padding:24px 24px 64px">
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+  <div><h2 style="margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em">Simple pricing</h2><p style="margin:8px 0 0;color:#454b66">Pay once. No subscription, no auto-renewal. After your plan ends, your past results stay visible.</p></div>
+  <div style="display:inline-flex;background:#efeee8;border-radius:999px;padding:4px"><button onClick="{{ setWeek }}" style="{{ weekBtn }}">1 week</button><button onClick="{{ setMonth }}" style="{{ monthBtn }}">1 month</button></div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+  <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+   <div style="{{ p.card }}">
+    <sc-if value="{{ p.best }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#0f8f9b;color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px">Best value</span></sc-if>
+    <h3 style="margin:0;font-size:21px">{{ p.name }}</h3>
+    <div style="color:#454b66;font-size:14px">{{ p.sub }}</div>
+    <div style="font-size:52px;font-weight:800;letter-spacing:-.03em;margin:14px 0 0;color:#3b3fd8">₹{{ p.price }}</div>
+    <div style="color:#454b66">{{ p.per }}</div>
+    <div style="color:#0f8f9b;font-weight:700;font-size:15px;min-height:22px;margin:6px 0 12px">{{ p.save }}</div>
+    <ul style="text-align:left;margin:0 0 20px;padding-left:20px;line-height:1.9;font-size:15.5px;flex:1">
+     <li>600+ exam-style questions</li><li>6 mocks, custom and numericals sets</li><li>Personal revision test</li><li>Chapter breakdowns and pages to revise</li><li>Downloadable chapter summaries</li><li>Compare how you did with peers</li>
+    </ul>
+    <a href="MyTests.dc.html" style="{{ p.btn }}">Get {{ p.short }} · ₹{{ p.price }}</a>
+   </div>
+  </sc-for>
+ </div>
+</section>
+
+<section id="faq" style="background:#fff;border-block:1px solid #e2e0d8"><div style="max-width:820px;margin:0 auto;padding:64px 24px">
+ <h2 style="margin:0 0 12px;font-size:36px;font-weight:800;letter-spacing:-.02em">Questions</h2>
+ <details open style="border-top:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">Will the practice exams simulate the real NISM exam?</summary><p style="color:#454b66;margin:10px 0 0">Yes. Just like the real exam, you get your score only after you submit the whole paper. Then we go further than NISM does, with a chapter-by-chapter breakdown and the workbook pages you should revise.</p></details>
+ <details style="border-top:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">Why Tickmark?</summary><p style="color:#454b66;margin:10px 0 0">We wanted a low-cost NISM practice test with features others don't offer: chapter breakdowns, tests at the difficulty you choose, a guide to which workbook pages to revise, and a way to see how you stand against other users.</p></details>
+ <details style="border-top:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">How long does my access last?</summary><p style="color:#454b66;margin:10px 0 0">7 or 30 days, depending on your plan. After that you can't take new tests, but you can still see all your past results.</p></details>
+ <details style="border-top:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">How many questions do I get?</summary><p style="color:#454b66;margin:10px 0 0">600+ per exam: 450 across the six mocks, 100 in the custom difficulty tests, a numericals set, and a personal 50-question revision test built from your weak concepts.</p></details>
+ <details style="border-top:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">Can I use my account on another device?</summary><p style="color:#454b66;margin:10px 0 0">Yes. Log in on any phone or laptop and your tests and results are there.</p></details>
+ <details style="border-top:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">What is your refund policy?</summary><p style="color:#454b66;margin:10px 0 0">You can get a 50% refund within 24 hours of buying a 7-day plan, or within 48 hours of buying a 30-day plan.</p></details>
+ <details style="border-top:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">Which workbook version are the questions based on?</summary><p style="color:#454b66;margin:10px 0 0">The latest NISM workbook for each exam. Every page reference points to it.</p></details>
+ <details style="border-top:1px solid #e2e0d8;border-bottom:1px solid #e2e0d8;padding:14px 0"><summary style="font-weight:700;font-size:18px">Is this the official NISM exam?</summary><p style="color:#454b66;margin:10px 0 0">No. Tickmark is an independent practice platform and isn't affiliated with NISM.</p></details>
+</div></section>
+
+<section id="contact" style="max-width:1180px;margin:0 auto;padding:56px 24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+ <div><h2 style="margin:0;font-size:30px;font-weight:800">Contact us</h2><p style="margin:8px 0 0;color:#454b66">Questions about a test, a payment or a refund? Reach us directly.</p></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap"><span style="padding:12px 18px;border-radius:14px;background:#fff;border:1px solid #e2e0d8;font-weight:700">+91 98997 40922</span><span style="padding:12px 18px;border-radius:14px;background:#fff;border:1px solid #e2e0d8;font-weight:700">vrj.randev@gmail.com</span></div>
+</section>
+
+<footer style="border-top:1px solid #e2e0d8"><div style="max-width:1180px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:#454b66;font-size:14px">
+ <span>Tickmark · Independent NISM practice tests · Not affiliated with NISM</span>
+ <span style="display:flex;gap:16px"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Refund policy</a><a href="#contact">Contact us</a></span>
+</div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={step:'pick',qi:0,ans:{},period:'month'};}
+  renderVals(){
+    const s=this.state.step, go=st=>()=>this.setState({step:st});
+    const order=['r1','r2','r3','r4','r5'], i=order.indexOf(s);
+    const Q=[{t:'A client invested ₹60 lakh in a PMS. After 26 months the client redeems the full portfolio, now worth ₹75 lakh. Calculate the maximum exit load the portfolio manager can charge.',ch:'Chapter 8',o:['₹2,25,000','₹1,50,000','₹75,000','₹60,000']},
+      {t:'Holding equities across different industries, sectors and geographies at the same point in time is known as:',ch:'Chapter 3',o:['Time diversification','Cross-sectional diversification','Tactical diversification','Sequential diversification']},
+      {t:'Which of the following portfolio managers is NOT required to appoint a custodian?',ch:'Chapter 7',o:['A discretionary portfolio manager','A non-discretionary portfolio manager','One offering only advisory services','One managing only debt portfolios']}];
+    const qi=this.state.qi, q=Q[qi%3], ans=this.state.ans, sel=ans[qi];
+    const opts=q.o.map((t,k)=>{const on=sel===k;return {k:'ABCD'[k],t,
+      style:'display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 14px;margin:0 0 8px;border-radius:14px;font-size:16px;'+(on?'border:2.5px solid #3b3fd8;background:#e9e9ff;font-weight:600':'border:1.5px solid #e2e0d8;background:#fff'),
+      keyStyle:'flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;'+(on?'background:#3b3fd8;color:#fff':'border:2px solid #e2e0d8'),
+      pick:()=>this.setState({ans:{...ans,[qi]:on?null:k}})}});
+    const ch=[['Ch 1 · Investments',1],['Ch 3 · Stocks',.5],['Ch 4 · Fixed income',.5],['Ch 7 · Role of PMs',1],['Ch 8 · Operations',.5],['Ch 9 · PM process',1],['Ch 10 · Performance',.33],['Ch 12 · Regulation',1]];
+    const w=this.state.period==='week';
+    const pr={mfd:w?199:299,pms:w?199:299,both:w?249:499};
+    const plan=(k,name,sub,short,best,save)=>({name,sub,short,best,price:pr[k],save,per:(w?'for 7 days':'for 30 days')+' · about ₹'+Math.round(pr[k]/(w?7:30))+' a day',
+      card:'position:relative;display:flex;flex-direction:column;text-align:center;background:#fff;border-radius:20px;padding:26px;'+(best?'border:2px solid #3b3fd8':'border:1px solid #e2e0d8'),
+      btn:'display:block;padding:13px;border-radius:999px;font-weight:700;text-decoration:none;'+(best?'background:#3b3fd8;color:#fff':'border:1.5px solid #e2e0d8;color:#13172b')});
+    const tog=on=>'border:0;padding:8px 18px;border-radius:999px;font-weight:700;min-height:40px;'+(on?'background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)':'background:transparent');
+    return {
+      isPick:s==='pick',isQ:s==='q',isR1:s==='r1',isR2:s==='r2',isR3:s==='r3',isR4:s==='r4',isR5:s==='r5',isResult:i>=0,
+      hasBadge:s!=='pick',badge:s==='q'?'NISM XXI-A':'Your results',
+      qn:qi+1,qch:q.ch,qtext:q.t,qbar:'height:100%;background:#0f8f9b;width:'+((qi+1)/20*100)+'%',
+      qnextLabel:qi>=19?'Submit test':'Next',
+      demoSubmit:()=>this.setState({step:'r1'}),qprev:()=>this.setState({qi:Math.max(0,qi-1)}),qskip:()=>this.setState({qi:Math.min(19,qi+1)}),
+      qnext:()=>qi>=19?this.setState({step:'r1'}):this.setState({qi:qi+1}),
+      slideLabel:['Score','Chapters','What to revise','Answers','Next step'][i]+' · '+(i+1)+' of 5',
+      startPms:()=>this.setState({step:'q',qi:0,ans:{}}),startMfd:()=>this.setState({step:'q',qi:0,ans:{}}),
+      next:()=>this.setState({step:order[Math.min(4,i+1)]}),prev:()=>this.setState({step:i===0?'r1':order[i-1]}),
+      opts,chapters:ch.map(([n,p])=>({n,s:Math.round(p*100)+'%',bar:'height:100%;border-radius:6px;width:'+p*100+'%;background:'+(p>=.75?'#137a4b':p>=.5?'#a35d00':'#b42318')})),
+      exams:[{code:'NISM V-A',name:'Mutual Fund Distributors',pass:'50%',neg:'None',num:'10-question numericals set'},{code:'NISM XXI-A',name:'PMS Distributors',pass:'60%',neg:'−0.10',num:'20-question numericals set'}],
+      plans:[plan('mfd','NISM V-A · MFD','Mutual Fund Distributors','MFD',false,''),plan('pms','NISM XXI-A · PMS','PMS Distributors','PMS',false,''),plan('both','Both exams bundle','V-A and XXI-A together','both',true,'You save ₹'+(w?149:99)+' vs buying separately')],
+      setWeek:()=>this.setState({period:'week'}),setMonth:()=>this.setState({period:'month'}),weekBtn:tog(w),monthBtn:tog(!w)
+    };
+  }
+}
+</script>
+</body>
+</html>

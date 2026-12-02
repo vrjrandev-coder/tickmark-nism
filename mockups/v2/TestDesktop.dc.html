@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Test screen desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f6f5f1}a{color:#3b3fd8}button{font:inherit;cursor:pointer}</style>
+</helmet>
+<div style="font-family:Karla,system-ui,sans-serif;color:#13172b;background:#f6f5f1;min-height:940px;position:relative">
+<div style="background:#13172b;color:#f6f5f1">
+ <div style="max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+  <a href="Dashboard.dc.html" aria-label="Back to dashboard" style="width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;text-decoration:none;color:#fff;font-size:18px">←</a>
+  <div style="flex:1;min-width:0"><b style="font-size:17px">NISM XXI-A · Full mock 2</b><br><span style="font-size:13px;opacity:.7">100 questions · −0.10 per wrong answer · answers saved automatically</span></div>
+  <span style="font-size:13px;opacity:.8">{{ saved }}</span>
+  <span style="{{ timerStyle }}">{{ timer }}</span>
+  <button style="padding:10px 18px;border-radius:999px;border:0;background:#3b3fd8;color:#fff;font-weight:700">Submit</button>
+ </div>
+</div>
+
+<div style="max-width:1240px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+ <div style="flex:999 1 560px;min-width:0;background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:26px">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#454b66;font-size:15px;margin-bottom:12px"><span>Question <b style="color:#13172b">{{ qn }}</b> of 100</span><span>{{ qch }}</span></div>
+  <div style="height:6px;border-radius:4px;background:#e0f3f5;margin:0 0 16px;overflow:hidden"><div style="{{ qbar }}"></div></div>
+  <p style="margin:0 0 10px;font-size:19.5px;font-weight:500;line-height:1.5">{{ qtext }}</p>
+  <sc-for list="{{ stmts }}" as="st" hint-placeholder-count="2"><p style="margin:0 0 8px;background:#efeee8;border-radius:10px;padding:9px 12px;font-size:17.5px">{{ st.t }}</p></sc-for>
+  <div style="height:10px"></div>
+  <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+   <button onClick="{{ o.pick }}" style="{{ o.style }}"><span style="{{ o.keyStyle }}">{{ o.k }}</span><span>{{ o.t }}</span></button>
+  </sc-for>
+  <p style="margin:4px 0 16px;font-size:15px;color:#454b66">{{ picked }}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #e2e0d8;padding-top:16px">
+   <button onClick="{{ prev }}" style="padding:10px 16px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700">Previous</button>
+   <button style="padding:10px 16px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700">Mark for review</button>
+   <button onClick="{{ openReport }}" style="padding:10px 16px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700;color:#454b66">Report a question</button>
+   <span style="flex:1"></span>
+   <button onClick="{{ next }}" style="padding:10px 18px;border-radius:999px;border:1.5px solid #a35d00;background:#fff2de;color:#a35d00;font-weight:700">Skip</button>
+   <button onClick="{{ next }}" style="padding:10px 20px;border-radius:999px;border:0;background:#3b3fd8;color:#fff;font-weight:700">Next</button>
+  </div>
+ </div>
+
+ <aside style="flex:1 1 300px;max-width:330px;min-width:0;background:#fff;border:1px solid #e2e0d8;border-radius:20px;padding:20px">
+  <b style="font-size:18px">Questions</b>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0">
+   <div style="background:#efeee8;border-radius:10px;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between">Answered<b>11</b></div>
+   <div style="background:#efeee8;border-radius:10px;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between">Skipped<b>2</b></div>
+   <div style="background:#efeee8;border-radius:10px;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between">Marked<b>1</b></div>
+   <div style="background:#efeee8;border-radius:10px;padding:7px 10px;font-size:13.5px;display:flex;justify-content:space-between">Not seen<b>86</b></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px">
+   <sc-for list="{{ cells }}" as="c" hint-placeholder-count="40">
+    <span style="{{ c.style }}">{{ c.label }}</span>
+   </sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;font-size:13px;color:#454b66">
+   <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;background:#1f8f57;color:#fff;font-size:11px;display:grid;place-items:center">✓</span>Answered</span>
+   <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;background:#fff2de;border:1.5px solid #a35d00"></span>Skipped</span>
+   <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;background:#fff;box-shadow:0 0 0 2.5px #e8492b"></span>Marked for review</span>
+   <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:4px;background:#fff;border:1.5px solid #e2e0d8"></span>Not seen</span>
+  </div>
+ </aside>
+</div>
+
+<sc-if value="{{ showGo }}" hint-placeholder-val="{{ true }}">
+ <div style="position:absolute;inset:0;background:rgba(8,10,28,.55);display:flex;align-items:center;justify-content:center;padding:16px">
+  <div role="dialog" aria-label="Start test" style="background:#fff;border-radius:22px;padding:30px;max-width:460px;width:100%">
+   <span style="font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#e9e9ff;color:#3b3fd8">NISM XXI-A</span>
+   <h2 style="margin:10px 0 6px;font-size:28px;font-weight:800">Full mock 2</h2>
+   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0">
+    <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">100</b><br><span style="font-size:13px;color:#454b66">questions</span></div>
+    <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">2 hours</b><br><span style="font-size:13px;color:#454b66">time allowed</span></div>
+    <div style="background:#efeee8;border-radius:12px;padding:10px"><b style="font-size:20px">−0.10</b><br><span style="font-size:13px;color:#454b66">per wrong</span></div>
+   </div>
+   <p style="margin:0 0 6px;color:#454b66;font-size:15px">Your answers save as you go. If you lose connection, the timer pauses and you can resume.</p>
+   <p style="margin:0 0 20px;color:#454b66;font-size:15px">Tip: keep Excel open, just like in the real exam.</p>
+   <button onClick="{{ go }}" style="width:100%;padding:14px;border-radius:999px;border:0;background:#3b3fd8;color:#fff;font-weight:800;font-size:18px">Go</button>
+  </div>
+ </div>
+</sc-if>
+
+<sc-if value="{{ showReport }}" hint-placeholder-val="{{ false }}">
+ <div style="position:absolute;inset:0;background:rgba(8,10,28,.55);display:flex;align-items:center;justify-content:center;padding:16px">
+  <div role="dialog" aria-label="Report a question" style="background:#fff;border-radius:22px;padding:28px;max-width:460px;width:100%">
+   <h2 style="margin:0 0 6px;font-size:24px;font-weight:800">Report question {{ qn }}</h2>
+   <p style="margin:0 0 14px;color:#454b66;font-size:15px">The timer is paused while you write.</p>
+   <label for="rep" style="font-weight:700;font-size:14px">What's wrong with this question?</label>
+   <textarea id="rep" rows="4" style="display:block;width:100%;box-sizing:border-box;margin:6px 0 16px;padding:12px;font:inherit;font-size:16px;border:1.5px solid #e2e0d8;border-radius:12px">I think statement B should be true as well.</textarea>
+   <div style="display:flex;gap:10px"><button onClick="{{ closeReport }}" style="flex:1;padding:12px;border-radius:999px;border:0;background:#3b3fd8;color:#fff;font-weight:700">Send report</button><button onClick="{{ closeReport }}" style="padding:12px 18px;border-radius:999px;border:1.5px solid #e2e0d8;background:#fff;font-weight:700">Cancel</button></div>
+  </div>
+ </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={go:true,report:false,qi:0,ans:{0:2}};}
+  renderVals(){
+    const Q=[{t:'With reference to the Sharpe and Treynor ratios, consider the following statements:',ch:'Chapter 10: Performance measurement',st:['Statement A: For a fully diversified portfolio, both ratios give the same ranking.','Statement B: A poorly diversified portfolio may rank higher on Treynor than on Sharpe.'],o:['Only Statement A','Only Statement B','Both Statements A and B','Neither Statement A nor B']},
+      {t:'A portfolio earned 15% with a standard deviation of 18% and a beta of 1.2. The risk-free rate is 6%. Calculate the Sharpe ratio and the Treynor ratio.',ch:'Chapter 10: Performance measurement',st:[],o:['Sharpe 0.50, Treynor 7.50','Sharpe 0.83, Treynor 12.50','Sharpe 0.50, Treynor 12.50','Sharpe 0.75, Treynor 7.50']},
+      {t:'Operating expenses charged to a PMS client, excluding brokerage and over and above the management fee, must not exceed:',ch:'Chapter 7: Role of portfolio managers',st:[],o:['0.50% p.a. of average daily AUM','1.00% p.a. of average daily AUM','0.50% p.a. of year-end AUM','2.00% p.a. of average daily AUM']}];
+    const qi=this.state.qi,q=Q[qi%3],ans=this.state.ans,sel=ans[qi]===undefined?null:ans[qi];
+    const opts=q.o.map((t,k)=>{const on=sel===k;return {k:'ABCD'[k],t,
+      style:'display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 16px;margin:0 0 10px;border-radius:14px;font-size:17px;'+(on?'border:2.5px solid #3b3fd8;background:#e9e9ff;font-weight:600':'border:1.5px solid #e2e0d8;background:#fff'),
+      keyStyle:'flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;'+(on?'background:#3b3fd8;color:#fff':'border:2px solid #e2e0d8'),
+      pick:()=>this.setState({ans:{...ans,[qi]:on?null:k}})}});
+    const st={1:'a',2:'a',3:'s',4:'a',5:'a',6:'a',7:'s',8:'a',9:'a',10:'a',11:'a',12:'a',13:'a'};
+    const cur=14+qi;const cells=Array.from({length:40},(_,i)=>{const n=i+1,s=n===cur?'cur':(n>=14&&n<cur?(ans[n-14]!=null?'a':'s'):(n<14?st[n]||'n':'n')),m=n===6;
+      let b='aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;';
+      if(s==='a')b+='background:#1f8f57;color:#fff;';else if(s==='s')b+='background:#fff2de;border:1.5px solid #a35d00;color:#a35d00;';else if(s==='cur')b+='background:#fff;border:1.5px solid #13172b;outline:2.5px solid #13172b;outline-offset:1px;';else b+='background:#fff;border:1.5px solid #e2e0d8;color:#454b66;';
+      if(m)b+='box-shadow:0 0 0 2.5px #e8492b;';
+      return {style:b,label:s==='a'?'✓'+n:String(n)}});
+    const paused=this.state.go||this.state.report;
+    return {opts,cells,qn:cur,qch:q.ch,qtext:q.t,stmts:q.st.map(t=>({t})),qbar:'height:100%;background:#0f8f9b;width:'+cur+'%',
+      next:()=>this.setState({qi:Math.min(qi+1,30)}),prev:()=>this.setState({qi:Math.max(0,qi-1)}),
+      showGo:this.state.go,showReport:this.state.report,
+      picked:sel===null?'Not answered yet':'Your answer: '+'ABCD'[sel]+' · tap it again to clear',
+      timer:paused?'⏸ 1:42:18':'1:42:18',saved:paused?'Timer paused':'Saved just now',
+      timerStyle:'font-weight:800;font-size:22px;padding:4px 14px;border-radius:10px;font-variant-numeric:tabular-nums;'+(paused?'background:#fff2de;color:#a35d00':'background:rgba(255,255,255,.12)'),
+      go:()=>this.setState({go:false}),openReport:()=>this.setState({report:true}),closeReport:()=>this.setState({report:false})};
+  }
+}
+</script>
+</body>
+</html>
