@@ -4,6 +4,19 @@ This guide is the writing standard for every Tickmark PMS question. It is based 
 
 **No third-party questions are stored here.** Every Tickmark question must be original. Use these patterns, not anyone's wording.
 
+
+## 0. Viraj's calibration rules (2 Dec 2026). These override anything below.
+
+Mocks (50 and 100 questions) should be **a little harder than Pass4Sure, not extreme**.
+
+| | Pass4Sure | Tickmark mocks | Custom: Easy | Custom: Medium | Custom: Hard / Very hard |
+|---|---|---|---|---|---|
+| "All / Both of the above" is correct | ~45 of 50 | **~35 of 50** (70%) | ~45 of 50 (90%) | ~35 of 50 | **Opposite: usually wrong** (≤30%) |
+| Longest option is correct | Very often | Less often than Pass4Sure, but not never | More often than not | About even | **Rarely**; options equal length and all plausible |
+| Calculations | ~8% | **PMS ~10%, MFD ~5%** | Few | As mocks | More, and multi-step |
+
+Easy sets should feel generous. Hard and very hard sets should actively punish shortcuts like "pick All of the above" or "pick the longest".
+
 ## 1. Question formats to use
 
 The "Full mock" column shows roughly how often each format should appear in a 100-question mock.
@@ -16,7 +29,7 @@ The "Full mock" column shows roughly how often each format should appear in a 10
 | Statement pair | 8–10% | "Statement A: … Statement B: …" with Only A / Only B / Both / Neither |
 | A/B/C combination | 3–5% | Three facts with "Only A and B / Only B and C / Only A and C / All A, B and C" |
 | Scenario judgement | 10–12% | A named person or firm in one or two sentences, then "Is this permitted?" with four "Yes/No, because…" options |
-| Numerical | 15–20% | "Calculate the…", naming exactly what is being asked |
+| Numerical | ~10% (PMS), ~5% (MFD) | "Calculate the…", naming exactly what is being asked |
 
 Never use:
 - 2- or 3-option questions
@@ -32,7 +45,7 @@ Never use:
    - swapped concepts (Sharpe vs Treynor; systematic vs unsystematic; discretionary vs non-discretionary)
    - right rule, wrong condition (2% in year 1 instead of year 2)
    - for numericals, the classic mistakes (using D0 instead of D1; total return instead of excess return; forgetting liabilities; simple instead of compounded)
-3. **"All of the above", "Both of the above" and "None of the above":** use them sparingly, at most 5% of questions. When used, make them **wrong about half the time**. Other sites make them correct about 90% of the time, which teaches guessing.
+3. **"All of the above", "Both of the above" and "None of the above":** follow the correctness rates in section 0. They are correct about 70% of the time in mocks, 90% in easy sets and at most 30% in hard and very hard sets.
 4. **Statement pairs:** spread the answers across Only A, Only B, Both and Neither. Don't default to "Both".
 5. **Answer position:** shuffle the options. Statement-pair options stay in fixed order.
 
@@ -58,7 +71,7 @@ Custom difficulty sets must genuinely match their label. A "very hard" question 
 
 ## 4. Numericals (PMS)
 
-Aim for 15–20 per 100-question mock: one or two steps for medium questions, multi-step for hard and very hard.
+Aim for about 10 per 100-question PMS mock (about 5 for MFD): one or two steps for medium questions, multi-step for hard and very hard.
 
 Core set to cover across the bank:
 - **Returns:** HPR (with income), CAGR or geometric mean from a wealth relative, TWRR with flows, MWRR concept, weighted portfolio return
