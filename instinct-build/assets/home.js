@@ -14,7 +14,7 @@
     steps: '<path d="M4 19h4v-4h4v-4h4V7h4"/><path d="M4 19h0"/>',
     doc: '<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M12 11v6M9.2 14.8 12 17.6l2.8-2.8"/>'
   };
-  const ic = k => `<div style="color:var(--accent);margin-bottom:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></div>`;
+  const ic = k => `<div style="color:var(--brand-icon);margin-bottom:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></div>`;
   const FEATS = [
     ["bars", "Chapter-by-chapter score", "Every result breaks your score down by chapter and concept, so weak areas are obvious at a glance."],
     ["bookmark", "Workbook pages to revise", "Wrong answers point to the exact pages of the current NISM workbook to read again."],

@@ -57,3 +57,7 @@
 - Difficulty labels (easy/medium/hard/very hard) no longer shown on questions while taking a test or in the numericals gym. Difficulty stays in the bank data and drives paper composition and the custom-test picker; it is just not visible mid-test.
 - Small accent-color line icons above each homepage selling point (original glyphs, teal --accent).
 - Free-test result card on the homepage restructured: marks block on top (donut + verdict), and one view at a time below - Chapters / Revise / Next steps - switched by toggle buttons at the bottom-right of the card, instead of all sections stacked.
+
+## V5.3 (owner feedback, Dec 3)
+- Palette shift toward the Claude prototype's scheme, color tokens only: primary brand spruce green -> warm indigo #4A42DA (hover #3831B2, light fill #ECE9FE), ink green-black -> navy family, pass/correct green now its own #177E4E; warm paper background, amber/red and teal accent kept. Dark-mode tokens shifted to match.
+- Homepage feature icons recolored from teal to a lighter shade of the brand indigo (--brand-icon #6F69E6) so they sit in the brand family.

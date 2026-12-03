@@ -3,15 +3,15 @@
 :root{
   --paper:#FAFAF7;
   --card:#FFFFFF;
-  --ink:#101B16;
-  --ink-2:#3E4B44;
-  --ink-3:#7A857F;
+  --ink:#141A2E;
+  --ink-2:#3C4356;
+  --ink-3:#767D8C;
   --line:#E5E3DB;
   --line-2:#D8D5CA;
   --tint:#F0EFEA;
-  --brand:#0E7C61;        /* deep spruce green */
-  --brand-2:#0A5C48;
-  --brand-bg:#E3F2EC;
+  --brand:#4A42DA;        /* indigo (palette shift toward Claude prototype, V5.3) */
+  --brand-2:#3831B2;
+  --brand-bg:#ECE9FE;
   --brand-ink:#FFFFFF;
   --amber:#B45309;
   --amber-bg:#FDF0DE;
@@ -19,10 +19,11 @@
   --red-bg:#FCEBE8;
   --blue:#175CD3;
   --blue-bg:#E8F0FE;
-  --ok:#0E7C61;
+  --ok:#177E4E;
   --ok-bg:#E3F2EC;
   --ok2:#2E8B2E;        /* results correct green: same family, clearly different shade from answered-brand */
   --ok2-bg:#E6F4E3;
+  --brand-icon:#6F69E6;  /* feature icons: lighter shade of brand indigo */
   --accent:#0F8FA6;     /* calm teal accent pop (trial, pending owner approval) */
   --accent-bg:#E0F4F7;
   --shadow:0 18px 45px -22px rgba(22,33,29,.28);
@@ -32,12 +33,13 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --paper:#101613; --card:#182019; --ink:#ECF1EE; --ink-2:#AAB6B0; --ink-3:#7F8C85;
-    --line:#26332C; --line-2:#31423A; --tint:#1E2A23;
-    --brand:#2FBF97; --brand-2:#5AD4B1; --brand-bg:#14382D; --brand-ink:#0B1F19;
+    --paper:#101223; --card:#181B30; --ink:#E9EAF4; --ink-2:#A6ABC0; --ink-3:#7E8496;
+    --line:#282C44; --line-2:#343956; --tint:#20243A;
+    --brand:#8882EF; --brand-2:#A49FF4; --brand-bg:#272B58; --brand-ink:#10122A;
     --amber:#F2A950; --amber-bg:#3A2A12; --red:#FF8A80; --red-bg:#3B1613;
-    --blue:#7AA7F5; --blue-bg:#16263F; --ok:#2FBF97; --ok-bg:#14382D;
+    --blue:#7AA7F5; --blue-bg:#16263F; --ok:#3BB37E; --ok-bg:#123324;
     --ok2:#63C268; --ok2-bg:#17321B;
+    --brand-icon:#9B96F3;
     --accent:#39C0D6; --accent-bg:#0F2E35;
     --shadow:0 18px 45px -22px rgba(0,0,0,.6);
   }
