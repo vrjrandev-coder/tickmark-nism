@@ -1,5 +1,14 @@
 # Changelog
 
+## V4 (owner feedback round 2)
+- Navigation simplified to exactly four tabs: Home, Select exams, My exams, My progress. The confusing "Viraj"/"My tests" duplicates are gone; logout moved into the header menu.
+- Homepage: the free 20-question test now runs fully inline in the hero box — pick an exam, answer 20 real questions with the 24-minute countdown, get the result with chapter-by-chapter bars, negative-marking math and a "what to revise" list, all without leaving the page. The old redirect-to-test-page teaser and the separate exam-cards/free sections are removed.
+- Removed the unfinished-free-practice-test reminder everywhere.
+- New: downloadable chapter-by-chapter PDF revision notes (24 PDFs, one per chapter per exam) distilled from the live bank's concept explanations, linked from the exam hub chapters tab, the results revise list, and the free-test result.
+- Select exams page: clean exam picker with the 1-week/1-month pricing toggle, bundle card with savings, and refund/terms line.
+- My exams (portal) retitled; the free-test no longer appears as a resumable "next action".
+- Bank: 166 questions live (87 XXI-A, 79 V-A), validation clean.
+
 ## V2 (this build, post-consultancy review)
 - Fix: persist negative-marking value with every saved attempt; results score math no longer risks "undefined".
 - Fix: custom test builder availability count now updates live with every filter change.
@@ -27,3 +36,24 @@
 - Copy: 7/30-day plans with per-day price, results-kept-after-expiry, 50% refund within 24h (7-day) / 48h (30-day) + refund policy page, blank labelled Terms/Privacy, FAQs (access, devices, question counts with live numbers, refund/tax, notes), Contact section with founder phone/email, footer legal links. GST omitted per his instruction.
 - Visual trials pending his approval: calm teal accent token, darker ink, key numbers/prices in brand colour.
 - Bank: 111 questions live (62 XXI-A, 49 V-A): his 61 + 20 variations + 30 new numerical-set questions (20 PMS, 10 MFD) with step methods. Full 450+/exam production started as a batched workstream.
+
+## V4.1 (owner ground rules: test composition)
+- New balanced paper picker drives every test: difficulty mix ~25/40/25/10 (easy/medium/hard/very hard), very hard kept light on mocks, chapters round-robin spread, opening order medium → very hard → easy → hard then randomised.
+- Numerical caps: free 20-question test max 2; mini mock (50) max 4 (MFD 3); full mock (100) max 7 (MFD 5). Paper size shrinks honestly rather than breaking the cap while the bank grows (full mocks currently ~75 questions; they reach 100 automatically as the bank fills).
+- Free test now draws a fresh balanced 20 from the live bank instead of a fixed ID list — retakes see new questions.
+- Production pipeline updated: new questions ~10% numericals (down from 15%), difficulty labels on every question feed the picker.
+## V5 (question bank complete at 450+ per exam)
+- Bank now carries 453 XXI-A (PMS) and 453 V-A (MFD) questions, 906 total, all original: his 61 restructured + variations + 11 overnight production batches (PT/PN, MT/MN series), every one tagged with chapter, difficulty (1-4), concept and workbook page range.
+- Numericals: 109 PMS + 101 MFD, each with a step-by-step method for the numerical walkthrough.
+- Site copy updated to match the live bank: homepage pricing footnote and FAQ now state 450+ live per exam with dynamic counts; exam-hub prototype strip reads from the live bank size instead of promising a future 450.
+
+## V5.1 (quality pass on the bank)
+- Chapter-tag audit: 330 new questions re-chaptered to the official workbook chapter titles (concept->chapter mapping anchored on the original 61-question base bank); 6 inherited questions re-chaptered to match their original page refs (P30, V10, M8, M9, M16, V17).
+- All 24 chapter-note PDFs regenerated from the live bank (tools/gen_notes.py) so concepts, page refs and counts always match the questions; opex-cap content moved from the Ch 7 note to Ch 8; rupee glyph font fixed.
+- QA harness added (tools/qa.js, tools/qa_num.js): structural checks, 1,400 paper-draw invariants (caps, opening order, mix, chapter spread - 100% pass), numerical answer-key verification (207/210 auto, 3 hand-checked, 16-sample independent re-derivation clean).
+- Docs: QA section in README with verified-fact sources and watch items (PMS Regulations 2026 from Apr 2027; Income-tax Act 2025 section renumbering); 16/20 free-test experience labelled a design target pending real plays.
+
+## V5.2 (owner feedback, Dec 3)
+- Difficulty labels (easy/medium/hard/very hard) no longer shown on questions while taking a test or in the numericals gym. Difficulty stays in the bank data and drives paper composition and the custom-test picker; it is just not visible mid-test.
+- Small accent-color line icons above each homepage selling point (original glyphs, teal --accent).
+- Free-test result card on the homepage restructured: marks block on top (donut + verdict), and one view at a time below - Chapters / Revise / Next steps - switched by toggle buttons at the bottom-right of the card, instead of all sections stacked.

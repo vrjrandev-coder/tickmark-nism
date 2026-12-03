@@ -12,9 +12,9 @@ const UI = (() => {
 
   function header(active) {
     const u = typeof Auth !== "undefined" ? Auth.user() : null;
-    const links = [["index.html", "Home", "home"], ["exam.html?exam=mfd", "NISM V-A", "mfd"], ["exam.html?exam=pms", "NISM XXI-A", "pms"], ["progress.html", "My progress", "progress"], ["index.html#pricing", "Pricing", "pricing"]];
+    const links = [["index.html", "Home", "home"], ["select.html", "Select exams", "select"], ["portal.html", "My exams", "myexams"], ["progress.html", "My progress", "progress"]];
     const right = u
-      ? `<a class="btn ${active === "portal" ? "" : "ghost"} sm" href="portal.html">My tests</a><a class="btn sm" href="portal.html" style="max-width:120px;overflow:hidden;text-overflow:ellipsis">${esc(u.name.split(" ")[0])}</a>`
+      ? `<span class="small muted" style="max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name.split(" ")[0])}</span><button class="btn ghost sm" id="hdLogout">Log out</button>`
       : `<a class="btn ghost sm" href="login.html">Log in</a><a class="btn pri sm" href="index.html#free">Free practice test</a>`;
     return `<header class="hd"><div class="wrap">
       ${logo()}
@@ -63,6 +63,9 @@ const UI = (() => {
   }
   const closeModal = () => { const m = $("#modal"); if (m) m.classList.remove("on"); };
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  document.addEventListener("click", e => {
+    if (e.target && e.target.id === "hdLogout" && typeof Auth !== "undefined") { Auth.signOut(); location.href = "index.html"; }
+  });
 
   /* shared checkout (prototype: no payments) */
   function checkout(plan, period) {

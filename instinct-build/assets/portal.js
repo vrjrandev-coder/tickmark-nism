@@ -4,9 +4,9 @@
   const { $, $$, esc, barCol } = UI;
   const u = Auth.user();
   if (!u) { location.href = "login.html"; return; }
-  document.getElementById("hd").innerHTML = UI.header("portal");
+  document.getElementById("hd").innerHTML = UI.header("myexams");
   document.getElementById("ft").innerHTML = UI.footer();
-  document.title = "My tests — Tickmark";
+  document.title = "My exams — Tickmark";
 
   const attempts = Engine.attempts();
   const active = Engine.loadActive();
@@ -15,7 +15,7 @@
 
   /* next best action */
   let next;
-  if (active && active.qs && active.qs.length) {
+  if (active && active.qs && active.qs.length && !(active.cfg && active.cfg.kind === "free")) {
     next = { h: "Resume your test", p: `<b>${esc(active.title)}</b> — question ${active.cur + 1} of ${active.qs.length}, answers saved, timer paused.`, b: "Resume", href: "test.html" };
   } else if (attempts.length) {
     const last = attempts[attempts.length - 1];

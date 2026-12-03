@@ -58,7 +58,7 @@
         <div class="kpi"><b>${attempts.filter(a => a.pass).length}</b><span>passes</span></div>
       </div>
     </div>
-    ${active ? `<div class="note-strip" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px"><span>Unfinished: <b>${esc(active.title)}</b> (${esc(EXAMS[active.ex].code)}), question ${active.cur + 1} of ${active.qs.length}.</span><a class="btn pri sm" href="test.html">Resume</a></div>` : ""}
+    ${active && !(active.cfg && active.cfg.kind === "free") ? `<div class="note-strip" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px"><span>Unfinished: <b>${esc(active.title)}</b> (${esc(EXAMS[active.ex].code)}), question ${active.cur + 1} of ${active.qs.length}.</span><a class="btn pri sm" href="test.html">Resume</a></div>` : ""}
     ${examSection("pms")}${examSection("mfd")}
     <div class="card" style="margin-top:16px"><h2 style="font-size:24px">History</h2>
       <table><thead><tr><th>Test</th><th>Exam</th><th class="n">Score</th><th class="n">%</th><th>Result</th><th>When</th><th></th></tr></thead><tbody>

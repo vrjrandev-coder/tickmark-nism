@@ -15,14 +15,59 @@ const Engine = (() => {
     return { ...q, o: ord.map(i => q.o[i]), a: ord.indexOf(q.a) };
   };
 
-  /* cfg: {ex, kind, title, chapters?, diffs?, types? ('all'|'num'|'theory'), count?, minutes?, ids?} */
+  /* Balanced paper picker (owner ground rules, Dec 2):
+     - numerical caps: free 20 -> max 2; mini 50 -> max 4 (MFD 3); full 100 -> max 7 (MFD 5)
+     - difficulty mix ~25/40/25/10 (d1/d2/d3/d4): very-hard underweighted on mocks,
+       the hardest material stays for custom tests
+     - chapter spread: round-robin so no chapter clumps
+     - opening order: medium, very hard, easy, hard, then randomised */
+  const NUM_CAP = { free: { pms: 2, mfd: 2 }, mini: { pms: 4, mfd: 3 }, full: { pms: 7, mfd: 5 } };
+  function numCapFor(kind, ex) {
+    const k = kind && kind.startsWith("mini") ? "mini" : kind && kind.startsWith("full") ? "full" : kind;
+    return (NUM_CAP[k] && NUM_CAP[k][ex]) || 0;
+  }
+  function paperSize(ex, want, numCap) {
+    const theory = bank(ex).filter(q => !q.n).length;
+    return Math.min(want, theory + Math.min(numCap, bank(ex).filter(q => q.n).length));
+  }
+  function pickPaper(ex, count, numCap) {
+    const pool = bank(ex);
+    count = paperSize(ex, count, numCap); // never break the numerical cap to hit a paper size while the bank grows
+    const quota = { 1: Math.round(count * 0.25), 2: Math.round(count * 0.40), 3: Math.round(count * 0.25), 4: 0 };
+    quota[4] = count - quota[1] - quota[2] - quota[3];
+    // chapter round-robin within each difficulty bucket, so chapters spread
+    const byD = { 1: [], 2: [], 3: [], 4: [] };
+    pool.forEach(q => byD[q.d].push(q));
+    for (const d of [1, 2, 3, 4]) {
+      const byCh = {}; byD[d].forEach(q => (byCh[q.ch] = byCh[q.ch] || []).push(q));
+      const chs = rnd(Object.keys(byCh));
+      Object.values(byCh).forEach(a => rnd(a));
+      const flat = [];
+      let added = true;
+      while (added) { added = false; for (const c of chs) { const q = byCh[c].shift(); if (q) { flat.push(q); added = true; } } }
+      byD[d] = flat;
+    }
+    const chosen = []; let nums = 0; const used = new Set();
+    const take = (q, force) => { if (used.has(q.id)) return false; if (q.n && !force && nums >= numCap) return false; used.add(q.id); if (q.n) nums++; chosen.push(q); return true; };
+    for (const d of [1, 2, 3, 4]) { let need = quota[d]; for (const q of byD[d]) { if (!need) break; if (take(q)) need--; } }
+    if (chosen.length < count) for (const d of [2, 1, 3, 4]) for (const q of byD[d]) { if (chosen.length >= count) break; take(q); }
+    if (chosen.length < count) for (const d of [2, 1, 3, 4]) for (const q of byD[d]) { if (chosen.length >= count) break; take(q, true); }
+    // opening order: medium, very hard, easy, hard, then the rest shuffled
+    const first = [];
+    for (const d of [2, 4, 1, 3]) { const i = chosen.findIndex(q => q.d === d && !first.includes(q)); if (i >= 0) first.push(chosen[i]); }
+    const rest = rnd(chosen.filter(q => !first.includes(q)));
+    return first.concat(rest);
+  }
+  function freePick(ex) { return pickPaper(ex, Math.min(20, bank(ex).length), 2); }
+
+  /* cfg: {ex, kind, title, chapters?, diffs?, types? ('all'|'num'|'theory'), count?, minutes?, ids?, ordered?} */
   function buildTest(cfg) {
     let pool = cfg.ids ? cfg.ids.map(byId).filter(Boolean) : bank(cfg.ex);
     if (cfg.chapters && cfg.chapters.length) pool = pool.filter(q => cfg.chapters.includes(q.ch));
     if (cfg.diffs && cfg.diffs.length) pool = pool.filter(q => cfg.diffs.includes(q.d));
     if (cfg.types === "num") pool = pool.filter(q => q.n);
     if (cfg.types === "theory") pool = pool.filter(q => !q.n);
-    let qs = rnd(pool.map(shuffleOpts));
+    let qs = (cfg.ordered ? pool.slice() : rnd(pool)).map(shuffleOpts);
     if (cfg.count && qs.length > cfg.count) qs = qs.slice(0, cfg.count);
     const minutes = cfg.minutes || Math.max(5, Math.ceil(qs.length * 1.2));
     return {
@@ -147,5 +192,5 @@ const Engine = (() => {
     return { n: sameTest.length, ready: sameTest.length >= RANK_MIN_ATTEMPTS, needed: RANK_MIN_ATTEMPTS };
   }
 
-  return { store, rnd, bank, byId, shuffleOpts, buildTest, buildCorrective, score, attempts, saveAttempt, getAttempt, conceptMastery, chapterMastery, readiness, access, grantAccess, saveActive, loadActive, clearActive, rankInfo, RANK_MIN_ATTEMPTS, reports, saveReport };
+  return { store, rnd, bank, byId, shuffleOpts, pickPaper, paperSize, freePick, numCapFor, buildTest, buildCorrective, score, attempts, saveAttempt, getAttempt, conceptMastery, chapterMastery, readiness, access, grantAccess, saveActive, loadActive, clearActive, rankInfo, RANK_MIN_ATTEMPTS, reports, saveReport };
 })();

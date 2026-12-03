@@ -95,5 +95,15 @@ const CONCEPTS = {
   "ter-impact": "TER & investor returns",
   "dividend-nav": "IDCW payouts & NAV",
   "absolute-vs-cagr": "Absolute return vs CAGR",
-  "inflation-corpus": "Inflation-adjusted goals"
+  "inflation-corpus": "Inflation-adjusted goals",
+  "amfi-role": "AMFI and industry bodies",
+  "nomination": "Nomination & transmission",
+  "scheme-winding": "Scheme winding-up",
+  "mkt-primary-secondary": "Primary vs secondary markets",
+  "vehicle-compare": "Comparing MF, AIF, REIT and PMS",
+  "risk-capacity": "Risk capacity vs willingness",
+  "mkt-infrastructure": "Market infrastructure",
+  "fee-types": "Performance fees and high water marks",
+  "option-strategies": "Option strategies (covered call, protective put)",
+  "xirr": "XIRR and SIP return measurement"
 };

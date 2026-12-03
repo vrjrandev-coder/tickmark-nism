@@ -79,7 +79,7 @@
     const q = T.qs[T.cur], i = T.cur;
     const parts = q.q.split("\n").map(l => /^Statement [A-D]:/.test(l) ? `<p class="stmt">${esc(l)}</p>` : `<p>${esc(l)}</p>`).join("");
     $("#sheet").innerHTML = `
-      <div class="qmeta"><span>Question <b>${i + 1}</b> of ${T.qs.length}</span><span class="tag t-neutral">Ch ${q.ch} · ${esc(CHAPTERS[T.ex][q.ch])}</span><span class="tag ${q.d >= 3 ? "t-warn" : "t-neutral"}">${DIFF[q.d]}${q.n ? " · Numerical" : ""}</span></div>
+      <div class="qmeta"><span>Question <b>${i + 1}</b> of ${T.qs.length}</span><span class="tag t-neutral">Ch ${q.ch} · ${esc(CHAPTERS[T.ex][q.ch])}</span>${q.n ? `<span class="tag t-neutral">Numerical</span>` : ""}</div>
       <div class="qtext">${parts}</div>
       ${q.o.map((o, k) => `<button class="opt ${T.ans[i] === k ? "sel" : ""}" data-k="${k}" aria-pressed="${T.ans[i] === k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}
       <div class="small muted" style="min-height:22px;margin:2px 0 10px">${T.ans[i] !== null ? `Your answer: <b style="color:var(--brand)">${"ABCD"[T.ans[i]]}</b> · tap it again to clear` : "Not answered yet"}</div>

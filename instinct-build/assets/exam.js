@@ -5,7 +5,7 @@
   const params = new URLSearchParams(location.search);
   const ex = params.get("exam") === "pms" ? "pms" : "mfd";
   const e = EXAMS[ex];
-  document.getElementById("hd").innerHTML = UI.header(ex);
+  document.getElementById("hd").innerHTML = UI.header("select");
   document.getElementById("ft").innerHTML = UI.footer();
   document.title = `${e.code} ${e.name} — Tickmark`;
 
@@ -13,7 +13,7 @@
   const attempts = Engine.attempts().filter(a => a.ex === ex);
   const lastFor = kind => { const l = attempts.filter(a => a.kind === kind); return l.length ? l[l.length - 1] : null; };
   const active = Engine.loadActive();
-  const resume = active && active.ex === ex ? active : null;
+  const resume = active && active.ex === ex && !(active.cfg && active.cfg.kind === "free") ? active : null;
   const bankN = Engine.bank(ex).length;
   const chm = Engine.chapterMastery(ex);
   const ready = Engine.readiness(ex);
@@ -113,7 +113,7 @@
       ${ready !== null ? `<div class="card" style="display:flex;gap:16px;align-items:center;padding:14px 18px">${UI.ring(ready / 100, ready >= e.pass ? "var(--ok)" : "var(--amber)", ready + "%", "readiness", 92)}<div><b>Exam readiness</b><div class="small muted">Recency-weighted mastery across<br>your ${attempts.length} attempt(s)</div></div></div>` : ""}
     </div>
     ${resume ? `<div class="note-strip" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px"><span>You're mid-way through <b>${esc(resume.title)}</b> — question ${resume.cur + 1} of ${resume.qs.length}, answers saved.</span><button class="btn pri sm" id="resumeGo">Resume</button></div>` : ""}
-    ${A ? `<div class="warn-strip" style="margin-bottom:20px">Prototype bank: every test below draws from ${bankN} questions. The full 450-question bank is in progress.</div>` : `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px"><div><b>Unlock every mock, custom test and numerical set</b><div class="muted small">₹199 for a week or ₹299 for a month · both exams from ₹249</div></div><button class="btn pri" id="unlockGo">Unlock ${e.short}</button></div>`}
+    ${A ? `<div class="warn-strip" style="margin-bottom:20px">Prototype notice: every test below draws from the live bank of ${bankN} original questions for this exam.</div>` : `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px"><div><b>Unlock every mock, custom test and numerical set</b><div class="muted small">₹199 for a week or ₹299 for a month · both exams from ₹249</div></div><button class="btn pri" id="unlockGo">Unlock ${e.short}</button></div>`}
     <div class="tabs" role="tablist">
       <button data-tab="mocks" class="on">Mock exams</button>
       <button data-tab="custom">Custom test</button>
@@ -128,18 +128,19 @@
     <div id="tab-chapters" class="hide"></div>`;
 
   /* mocks tab */
-  const mocks = [1, 2, 3].map(i => ["mini" + i, "Mini mock " + i, 50, 60]).concat([1, 2, 3].map(i => ["full" + i, "Full mock " + i, 100, 120]));
+  const mSize = (want, kind) => Engine.paperSize(ex, want, Engine.numCapFor(kind, ex));
+  const mocks = [1, 2, 3].map(i => ["mini" + i, "Mini mock " + i, mSize(50, "mini" + i), 60]).concat([1, 2, 3].map(i => ["full" + i, "Full mock " + i, mSize(100, "full" + i), 120]));
   const mocksDone = new Set(attempts.map(a => a.kind).filter(k => /^(mini|full)\d$/.test(k))).size;
   $("#tab-mocks").innerHTML = `<div class="card">${A ? `<p class="small muted" style="margin:0 0 8px">Mocks completed: <b class="num">${mocksDone} of 6</b>${mocksDone >= 6 ? " · full set done — mix in custom tests to keep questions fresh" : ""}</p>` : `<div class="note-strip" style="margin:0 0 12px">You're viewing a preview. Everything below unlocks the moment you pick a plan.</div>`}${mocks.map(([id, t, q, m]) => { const h = lastFor(id); return `
     <div class="testrow"><div class="ti"><b>${t}</b><div class="meta">${q} questions · ${m} minutes · mixed difficulty${h ? ` · Last: <b>${h.net}/${h.total} (${h.pct}%)</b>` : ""}</div></div>
     ${A ? `<button class="btn pri sm" data-mock="${id}" data-q="${q}" data-m="${m}">Start</button>` : `<span class="tag t-warn">Locked</span>`}</div>`; }).join("")}
     <div class="testrow" style="border-bottom:0"><div class="ti"><b>Free practice test</b><div class="meta">20 questions · 24 minutes · no unlock needed${lastFor("free") ? ` · Last: <b>${lastFor("free").net}/${lastFor("free").total}</b>` : ""}</div></div>
     <button class="btn sm" data-mock="free" data-q="20" data-m="24">Start free</button></div></div>
-    <p class="tiny muted" style="margin-top:10px">Prototype note: with ${bankN} questions in the bank, mocks draw the full set rather than fixed ${"50"}/100-question papers. Paper sizes apply once the full bank lands.</p>`;
+    <p class="tiny muted" style="margin-top:10px">Every mock is a fresh balanced paper from the live bank: mixed difficulty (very hard kept light — the toughest material lives in custom tests), chapters spread, and only a handful of numericals (${ex === "pms" ? "up to 4 in a mini, 7 in a full" : "up to 3 in a mini, 5 in a full"}), like the real exam.</p>`;
   $$("#tab-mocks [data-mock]").forEach(b => b.onclick = () => {
     const id = b.dataset.mock;
-    if (id === "free") start({ ex, kind: "free", title: "Free practice test", ids: FREE[ex], minutes: 24 });
-    else start({ ex, kind: id, title: (id.startsWith("mini") ? "Mini mock " : "Full mock ") + id.slice(-1), minutes: +b.dataset.m });
+    if (id === "free") start({ ex, kind: "free", title: "Free practice test", ids: Engine.freePick(ex).map(q => q.id), minutes: 24, ordered: true });
+    else start({ ex, kind: id, title: (id.startsWith("mini") ? "Mini mock " : "Full mock ") + id.slice(-1), ids: Engine.pickPaper(ex, +b.dataset.q, Engine.numCapFor(id, ex)).map(q => q.id), minutes: +b.dataset.m });
   });
 
   /* numericals tab */
@@ -157,6 +158,12 @@
   $("#tab-chapters").innerHTML = `<div class="card"><h3 style="margin-bottom:6px">Chapter mastery</h3>
     <p class="muted small" style="margin:0 0 16px">Recency-weighted across your last attempts. Untested chapters show as gaps — that is where your exam risk hides.</p>
     ${Object.keys(CHAPTERS[ex]).map(ch => { const m = chm[ch]; return `<div style="display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0"><span>${ch}. ${esc(CHAPTERS[ex][ch])}</span><div class="bar"><i style="width:${m === null ? 0 : m * 100}%;background:${m === null ? "var(--line-2)" : barCol(m)}"></i></div><b style="text-align:right">${m === null ? '<span class="tag t-neutral">Not tested</span>' : Math.round(m * 100) + "%"}</b></div>`; }).join("")}
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:6px">Chapter notes (PDF downloads)</h3>
+    <p class="muted small" style="margin:0 0 12px">Key concepts and rules per chapter, distilled from the current bank. Page references: ${esc(e.wb)}.</p>
+    <div class="g2" style="gap:8px">
+    ${Object.keys(CHAPTERS[ex]).map(ch => `<a class="btn ghost sm" style="justify-content:flex-start" href="assets/notes/${ex}-ch${ch}.pdf" download>↓ Ch ${ch} · ${esc(CHAPTERS[ex][ch])}</a>`).join("")}
+    </div>
   </div>`;
 
   /* tabs */

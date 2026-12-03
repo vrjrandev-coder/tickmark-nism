@@ -38,7 +38,7 @@
     $("#app").innerHTML = `
       <a class="backlink" href="#" id="backLadder">← Levels</a>
       <div class="card" style="max-width:760px;margin:14px auto 0">
-        <div class="qmeta"><span>Question <b>${state.i + 1}</b> of ${state.list.length}</span><span class="tag t-neutral">Ch ${q.ch} · ${esc(CHAPTERS[ex][q.ch])}</span><span class="tag ${q.d >= 3 ? "t-warn" : "t-neutral"}">${DIFF[q.d]}</span></div>
+        <div class="qmeta"><span>Question <b>${state.i + 1}</b> of ${state.list.length}</span><span class="tag t-neutral">Ch ${q.ch} · ${esc(CHAPTERS[ex][q.ch])}</span></div>
         <div class="qtext">${q.q.split("\n").map(l => `<p>${esc(l)}</p>`).join("")}</div>
         <div id="opts">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>
         <div id="fb" class="hide"></div>

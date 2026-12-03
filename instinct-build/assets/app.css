@@ -259,3 +259,4 @@ html{scroll-behavior:smooth}
   .pal{position:fixed;inset:0 0 0 auto;width:min(88vw,360px);border-radius:0;z-index:60;transform:translateX(100%);transition:transform .25s}
   .pal.open{transform:none}
 }
+.sw-steps i.cur{outline:2px solid var(--brand);outline-offset:1px}

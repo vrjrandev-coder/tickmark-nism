@@ -80,7 +80,7 @@
           ${weak.length ? `<ol class="focus" style="padding-left:20px;margin:0">${weak.map(r => {
             const pages = [...new Set(R.qs.filter((q, i) => q.ch === r.ch && R.ans[i] !== R.correct[i]).map(q => q.pg))];
             const ag = chAgg[r.ch];
-            return `<li><b>Ch ${r.ch} · ${esc(CHAPTERS[R.ex][r.ch])}</b>${ag ? ` <span class="tag t-warn">${ag.c}/${ag.t} correct across ${ag.n} test${ag.n > 1 ? "s" : ""}</span>` : ""}<span class="muted small">Read ${pages.join(", ")} first, then the whole chapter (${CH_PAGES[R.ex][r.ch]}). <a href="exam.html?exam=${R.ex}&ch=${r.ch}">Open chapter notes →</a></span></li>`; }).join("")}</ol>` : "<p class='muted'>Nothing to revise from this test. Take a harder set.</p>"}
+            return `<li><b>Ch ${r.ch} · ${esc(CHAPTERS[R.ex][r.ch])}</b>${ag ? ` <span class="tag t-warn">${ag.c}/${ag.t} correct across ${ag.n} test${ag.n > 1 ? "s" : ""}</span>` : ""}<span class="muted small">Read ${pages.join(", ")} first, then the whole chapter (${CH_PAGES[R.ex][r.ch]}). <a href="assets/notes/${R.ex}-ch${r.ch}.pdf" download>Download chapter notes (PDF) ↓</a> · <a href="exam.html?exam=${R.ex}&ch=${r.ch}">Practise this chapter →</a></span></li>`; }).join("")}</ol>` : "<p class='muted'>Nothing to revise from this test. Take a harder set.</p>"}
           <p class="tiny muted" style="margin:8px 0 0">Page numbers refer to the ${e.wb}.</p></div>
         <div class="card" style="margin-top:16px"><h2 style="font-size:24px">Pace</h2>
           <p style="margin:0 0 8px">You averaged <b>${UI.fmtTime(avgT)}</b> per answered question.</p>
