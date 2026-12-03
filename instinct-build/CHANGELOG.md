@@ -1,5 +1,17 @@
 # Changelog
 
+## V6 (the redo: Claude's design ported onto the Instinct build, owner-approved Dec 3)
+- Typography sitewide: Karla (Claude's exact family, sizes, weights), his palette (paper #F6F5F1, ink #13172B, brand #3B3FD8, teal #0F8F9B).
+- Homepage: same content and structure, restyled - hero box with teal strip and inline free test, 8-feature band with teal icon circles (added Real exam conditions + Where you rank).
+- Select exams: Claude's "Choose your exam" cards exactly - only the "100" stat in indigo, all other writing dark ink on light chips.
+- NEW dashboard.html: Claude's dashboard replicated - dark left sidebar (Dashboard / Mini mocks / Full mocks / Custom tests / Revision test locked / My results / Chapter notes / access-until box, slides out on phones), click-flip between mini/full/custom, progress bars, Next up card, weakest chapters, personal revision test (unlocks at 6/6 mocks).
+- Custom tests REPLACED: no more chapter-picker builder - one 25-question test per difficulty (easy, medium, hard, very hard) + the numericals set.
+- Results: "Showing results for" dropdown switches between all mocks/sets with scores or locked state.
+- Chapter notes: section built in Claude's grid layout but EMPTY on owner's instruction (he will supply his own notes later); Ch 1 marked free-when-live, the rest with any plan. All PDF download links removed sitewide; the 24 earlier PDFs remain in assets/notes/ but unlinked.
+- Nav reduced to Home / Select exams / My exams + login state; My progress tab removed (progress.html, progress.js, exam.js deleted; exam.html is now a redirect stub to the dashboard).
+- Pricing copy fix: bullets now state the exact live count ("453 original questions, all live today").
+- Everything else kept from the Instinct build: 906-question bank, engine, negative-marking math, workbook page refs, corrective tests, numericals gym, login, pricing/FAQ/refund/footer.
+
 ## V4 (owner feedback round 2)
 - Navigation simplified to exactly four tabs: Home, Select exams, My exams, My progress. The confusing "Viraj"/"My tests" duplicates are gone; logout moved into the header menu.
 - Homepage: the free 20-question test now runs fully inline in the hero box — pick an exam, answer 20 real questions with the 24-minute countdown, get the result with chapter-by-chapter bars, negative-marking math and a "what to revise" list, all without leaving the page. The old redirect-to-test-page teaser and the separate exam-cards/free sections are removed.

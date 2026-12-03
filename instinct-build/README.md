@@ -1,4 +1,4 @@
-# Tickmark — Instinct build (Prototype V4)
+# Tickmark — Instinct build (Prototype V6)
 
 A NISM exam-prep web app for **NISM V-A (Mutual Fund Distributors)** and **NISM XXI-A (PMS Distributors)**, built from scratch as a separate product. No code was taken from, or changed in, the earlier Claude prototypes (`tickmark-nism`, `instinct-claude-game`).
 
@@ -17,13 +17,12 @@ All state (attempts, progress, plan unlock) lives in the browser's localStorage.
 |---|---|
 | `index.html` | Landing: inline 20-question free test in the hero, features, pricing, FAQs |
 | `select.html` | Select your exam: exam cards, 7/30-day pricing toggle, bundle deal |
-| `exam.html` | Per-exam hub: mocks, custom test builder, numericals ladder, corrective test, chapter mastery |
+| `dashboard.html` | Per-exam dashboard: dark sidebar, mini/full mocks, custom tests by difficulty, revision test, results, chapter notes |
 | `test.html` | Exam console: timer, palette, mark-for-review, keyboard shortcuts, pause/resume, auto-submit |
 | `results.html` | Score with negative-marking math, chapter/concept/difficulty breakdowns, per-question review with workbook page refs, corrective-test builder, rank estimate (clearly labelled sample data) |
 | `numericals.html` | Step-by-step methods for every numerical type, with instant-feedback practice |
-| `progress.html` | Readiness score, score trend, weakest concepts, chapter map, streaks |
 | `portal.html` | My exams: plan status, next action, recent results (demo login) |
-| `assets/notes/` | 24 downloadable chapter-notes PDFs (one per chapter per exam) |
+| `assets/notes/` | 24 chapter-notes PDFs from an earlier round - currently unlinked; notes section ships empty until the owner supplies his own notes |
 
 ## Question bank
 

@@ -8,14 +8,15 @@ const UI = (() => {
   const fmtDate = t => new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
   const fmtTime = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-  const logo = () => `<a class="logo" href="index.html"><span class="mk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tickmark</a>`;
+  /* Claude logo: tick in a filled circle */
+  const logo = () => `<a class="logo" href="index.html"><span class="mk" style="border-radius:50%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tickmark</a>`;
 
   function header(active) {
     const u = typeof Auth !== "undefined" ? Auth.user() : null;
-    const links = [["index.html", "Home", "home"], ["select.html", "Select exams", "select"], ["portal.html", "My exams", "myexams"], ["progress.html", "My progress", "progress"]];
+    const links = [["index.html", "Home", "home"], ["select.html", "Select exams", "select"], ["portal.html", "My exams", "myexams"]];
     const right = u
-      ? `<span class="small muted" style="max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.name.split(" ")[0])}</span><button class="btn ghost sm" id="hdLogout">Log out</button>`
-      : `<a class="btn ghost sm" href="login.html">Log in</a><a class="btn pri sm" href="index.html#free">Free practice test</a>`;
+      ? `<a class="avatar" href="portal.html" title="${esc(u.name)}" style="width:40px;height:40px;border-radius:50%;background:var(--brand-bg);color:var(--brand);display:grid;place-items:center;font-weight:800;text-decoration:none">${esc(u.name.trim()[0].toUpperCase())}</a><button class="btn ghost sm" id="hdLogout">Log out</button>`
+      : `<a class="btn ghost sm" href="login.html">Log in</a><a class="btn pri sm" href="login.html">Sign up</a>`;
     return `<header class="hd"><div class="wrap">
       ${logo()}
       <nav class="nav">${links.map(([h, l, k]) => `<a href="${h}" class="${k === active ? "on" : ""}">${l}</a>`).join("")}</nav>

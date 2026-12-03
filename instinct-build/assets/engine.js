@@ -103,6 +103,22 @@ const Engine = (() => {
     });
   }
 
+  /* Personal revision test (unlocked after all six mocks): 50 fresh questions built
+     from every concept missed across the six mock attempts. */
+  function buildRevision(ex) {
+    const mocks = attempts().filter(a => a.ex === ex && /^(mini|full)\d$/.test(a.kind));
+    const agg = {};
+    mocks.forEach(a => { for (const c in (a.cs || {})) { const o = agg[c] = agg[c] || { c: 0, t: 0 }; o.c += a.cs[c].c; o.t += a.cs[c].t; } });
+    const weak = Object.keys(agg).filter(c => agg[c].c < agg[c].t);
+    if (!weak.length) return null;
+    const right = new Set();
+    mocks.forEach(a => (a.qids || []).forEach((id, i) => { if (a.ans[i] === (a.correct || [])[i]) right.add(id); }));
+    const pool = bank(ex).filter(q => weak.includes(q.c) && !right.has(q.id));
+    const chosen = rnd(pool).slice(0, Math.min(50, pool.length));
+    if (!chosen.length) return null;
+    return buildTest({ ex, kind: "revision", title: "Personal revision test", ids: chosen.map(q => q.id), minutes: 60 });
+  }
+
   function score(T) {
     const e = EXAMS[T.ex]; let c = 0, w = 0, sk = 0;
     const chs = {}, ds = {}, cs = {};
@@ -192,5 +208,5 @@ const Engine = (() => {
     return { n: sameTest.length, ready: sameTest.length >= RANK_MIN_ATTEMPTS, needed: RANK_MIN_ATTEMPTS };
   }
 
-  return { store, rnd, bank, byId, shuffleOpts, pickPaper, paperSize, freePick, numCapFor, buildTest, buildCorrective, score, attempts, saveAttempt, getAttempt, conceptMastery, chapterMastery, readiness, access, grantAccess, saveActive, loadActive, clearActive, rankInfo, RANK_MIN_ATTEMPTS, reports, saveReport };
+  return { store, rnd, bank, byId, shuffleOpts, pickPaper, paperSize, freePick, numCapFor, buildTest, buildCorrective, buildRevision, score, attempts, saveAttempt, getAttempt, conceptMastery, chapterMastery, readiness, access, grantAccess, saveActive, loadActive, clearActive, rankInfo, RANK_MIN_ATTEMPTS, reports, saveReport };
 })();

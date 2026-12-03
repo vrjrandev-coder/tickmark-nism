@@ -14,7 +14,7 @@
   /* ---------- interstitial ---------- */
   function intro() {
     document.getElementById("app").innerHTML = `
-    <header class="hd"><div class="wrap"><a class="backlink" href="exam.html?exam=${T.ex}">← ${e.short} hub</a></div></header>
+    <header class="hd"><div class="wrap"><a class="backlink" href="dashboard.html?exam=${T.ex}">← ${e.short} hub</a></div></header>
     <div class="band"><div class="wrap"><div class="card intro shadow">
       <span class="tag t-brand">${e.code}</span>
       <h1 style="font-size:clamp(26px,3.4vw,38px);margin:10px 0 4px">${esc(T.title)}</h1>
@@ -31,7 +31,7 @@
         <li>Use <span class="kbd">1</span>–<span class="kbd">4</span> to answer, <span class="kbd">←</span> <span class="kbd">→</span> to move, <span class="kbd">M</span> to mark for review, <span class="kbd">S</span> to skip.</li>
         ${e.neg ? `<li>Negative marking applies. Skipping costs nothing; a wrong answer costs ${e.neg}.</li>` : ""}
       </ul>
-      <div class="ctas"><button class="btn pri" id="go" style="min-width:200px;min-height:54px;font-size:17px">Press Go to start</button><a class="btn" href="exam.html?exam=${T.ex}">Not now</a></div>
+      <div class="ctas"><button class="btn pri" id="go" style="min-width:200px;min-height:54px;font-size:17px">Press Go to start</button><a class="btn" href="dashboard.html?exam=${T.ex}">Not now</a></div>
     </div></div></div>`;
     $("#go").onclick = () => {
       T.started = true; T.start = Date.now(); T.end = Date.now() + T.minutes * 6e4; T.seen[0] = true; persist();
@@ -180,7 +180,7 @@
     accrueTime(); pauseOn();
     const mb = UI.modal(`<h3 style="font-size:22px">Pause and exit?</h3>
       <p class="muted" style="margin:10px 0 16px">Your answers are saved and the timer is paused. You can resume any time from the exam hub.</p>
-      <div class="ctas"><a class="btn pri" href="exam.html?exam=${T.ex}" id="exitYes">Save & exit</a><button class="btn" id="exitNo">Keep answering</button></div>`);
+      <div class="ctas"><a class="btn pri" href="dashboard.html?exam=${T.ex}" id="exitYes">Save & exit</a><button class="btn" id="exitNo">Keep answering</button></div>`);
     $("#exitNo", mb).onclick = () => { UI.closeModal(); pauseOff(); qStart = Date.now(); };
     $("#exitYes", mb).onclick = () => { persist(); };
   }
@@ -232,7 +232,7 @@
     const left = T.left != null ? T.left : Math.max(0, Math.round(((T.end || Date.now()) - Date.now()) / 1e3));
     const answered = T.ans.filter(x => x !== null).length;
     document.getElementById("app").innerHTML = `
-    <header class="hd"><div class="wrap"><a class="backlink" href="exam.html?exam=${T.ex}">← ${e.short} hub</a></div></header>
+    <header class="hd"><div class="wrap"><a class="backlink" href="dashboard.html?exam=${T.ex}">← ${e.short} hub</a></div></header>
     <div class="band"><div class="wrap"><div class="card intro shadow">
       <span class="tag t-brand">${e.code}</span>
       <h1 style="font-size:clamp(26px,3.4vw,38px);margin:10px 0 4px">Welcome back</h1>
@@ -243,7 +243,7 @@
         <div class="fact"><b>${T.cur + 1}</b><span>question you were on</span></div>
       </div>
       ${left <= 0 ? `<div class="warn-strip">Time ran out while you were away — resuming will submit with the answers you had marked.</div>` : ""}
-      <div class="ctas"><button class="btn pri" id="resumeGo" style="min-width:200px;min-height:54px;font-size:17px">Resume the test</button><a class="btn" href="exam.html?exam=${T.ex}">Back to the hub</a></div>
+      <div class="ctas"><button class="btn pri" id="resumeGo" style="min-width:200px;min-height:54px;font-size:17px">Resume the test</button><a class="btn" href="dashboard.html?exam=${T.ex}">Back to the hub</a></div>
     </div></div></div>`;
     $("#resumeGo").onclick = () => {
       T.end = Date.now() + left * 1e3; T.left = null; qStart = Date.now(); persist();

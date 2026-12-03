@@ -1,46 +1,54 @@
 /* Tickmark (Instinct build) — design tokens
-   Voice: calm coach, not an exam portal. Every element earns its place. */
+   V6 redo: Claude prototype's exact palette and typography (Karla on warm paper),
+   adopted 3 Dec 2026 per owner instruction ("copy the size and feel of the claude font exactly"). */
 :root{
-  --paper:#FAFAF7;
+  --paper:#F6F5F1;
   --card:#FFFFFF;
-  --ink:#141A2E;
-  --ink-2:#3C4356;
-  --ink-3:#767D8C;
-  --line:#E5E3DB;
-  --line-2:#D8D5CA;
-  --tint:#F0EFEA;
-  --brand:#4A42DA;        /* indigo (palette shift toward Claude prototype, V5.3) */
-  --brand-2:#3831B2;
-  --brand-bg:#ECE9FE;
+  --ink:#13172B;
+  --ink-2:#454B66;
+  --ink-3:#8A8FA3;
+  --line:#E2E0D8;
+  --line-2:#C9C7BF;
+  --tint:#EFEEE8;
+  --brand:#3B3FD8;        /* Claude indigo */
+  --brand-2:#2A2DB0;
+  --brand-bg:#E9E9FF;     /* light indigo chips/selected */
   --brand-ink:#FFFFFF;
-  --amber:#B45309;
-  --amber-bg:#FDF0DE;
+  --band:#EEF0FF;         /* light indigo feature band */
+  --band-line:#DFE1FB;
+  --amber:#A35D00;
+  --amber-bg:#FFF2DE;
   --red:#B42318;
-  --red-bg:#FCEBE8;
+  --red-bg:#FDECEB;
   --blue:#175CD3;
   --blue-bg:#E8F0FE;
-  --ok:#177E4E;
-  --ok-bg:#E3F2EC;
+  --ok:#137A4B;
+  --ok-bg:#E3F4EA;
   --ok2:#2E8B2E;        /* results correct green: same family, clearly different shade from answered-brand */
   --ok2-bg:#E6F4E3;
-  --brand-icon:#6F69E6;  /* feature icons: lighter shade of brand indigo */
-  --accent:#0F8FA6;     /* calm teal accent pop (trial, pending owner approval) */
-  --accent-bg:#E0F4F7;
-  --shadow:0 18px 45px -22px rgba(22,33,29,.28);
+  --brand-icon:#3B3FD8;
+  --accent:#0F8F9B;       /* Claude teal */
+  --accent-bg:#E0F3F5;
+  --accent-ondark:#7FD3DB; /* teal text on the dark sidebar / dark cards */
+  --dark:#13172B;         /* sidebar + next-up card + primary hero CTA */
+  --dark-soft:#A3A9C0;    /* muted text on dark */
+  --shadow:0 30px 60px -30px rgba(20,24,60,.35);
   --r-sm:10px; --r-md:14px; --r-lg:20px; --r-pill:999px;
-  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --paper:#101223; --card:#181B30; --ink:#E9EAF4; --ink-2:#A6ABC0; --ink-3:#7E8496;
+    --paper:#101223; --card:#181B30; --ink:#ECEEF6; --ink-2:#A6ABC0; --ink-3:#7E8496;
     --line:#282C44; --line-2:#343956; --tint:#20243A;
     --brand:#8882EF; --brand-2:#A49FF4; --brand-bg:#272B58; --brand-ink:#10122A;
+    --band:#1B1E38; --band-line:#272B50;
     --amber:#F2A950; --amber-bg:#3A2A12; --red:#FF8A80; --red-bg:#3B1613;
     --blue:#7AA7F5; --blue-bg:#16263F; --ok:#3BB37E; --ok-bg:#123324;
     --ok2:#63C268; --ok2-bg:#17321B;
     --brand-icon:#9B96F3;
-    --accent:#39C0D6; --accent-bg:#0F2E35;
-    --shadow:0 18px 45px -22px rgba(0,0,0,.6);
+    --accent:#39C0D6; --accent-bg:#0F2E35; --accent-ondark:#7FD3DB;
+    --dark:#0B0D1C; --dark-soft:#A3A9C0;
+    --shadow:0 30px 60px -30px rgba(0,0,0,.6);
   }
 }

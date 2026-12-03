@@ -21,8 +21,8 @@
     const last = attempts[attempts.length - 1];
     const weak = Object.keys(last.cs || {}).filter(c => last.cs[c].c < last.cs[c].t);
     next = weak.length
-      ? { h: "Fix what you missed", p: `Your last ${esc(last.title)} left <b>${weak.length} concept(s)</b> uncovered. A corrective test rebuilds them with fresh questions.`, b: "Open " + EXAMS[last.ex].short + " hub", href: "exam.html?exam=" + last.ex }
-      : { h: "Keep the streak going", p: `Last test: <b>${esc(last.title)}</b>, ${last.net}/${last.total}. No gaps found — take the next mock or a harder custom set.`, b: "Open " + EXAMS[last.ex].short + " hub", href: "exam.html?exam=" + last.ex };
+      ? { h: "Fix what you missed", p: `Your last ${esc(last.title)} left <b>${weak.length} concept(s)</b> uncovered. A corrective test rebuilds them with fresh questions.`, b: "Open " + EXAMS[last.ex].short + " hub", href: "dashboard.html?exam=" + last.ex }
+      : { h: "Keep the streak going", p: `Last test: <b>${esc(last.title)}</b>, ${last.net}/${last.total}. No gaps found — take the next mock or a harder custom set.`, b: "Open " + EXAMS[last.ex].short + " hub", href: "dashboard.html?exam=" + last.ex };
   } else {
     next = { h: "Take your first test", p: "The free 20-question test is the full product experience: exam conditions, chapter scores, workbook pages to revise.", b: "Start free test", href: "index.html#free" };
   }
@@ -37,7 +37,7 @@
       </div>
       <div class="small muted" style="margin:6px 0 12px">${at.length ? `${at.length} test(s) taken${last ? ` · last: <b class="num">${last.net}/${last.total} (${last.pct}%)</b>` : ""}` : "No tests yet"}</div>
       <div class="testrow" style="border:0;padding:0"><div class="ti">${a ? `<span class="tag t-ok">Active until ${UI.fmtDate(a)}</span>` : `<span class="tag t-warn">No active plan</span>`}</div>
-      <a class="btn ${a ? "" : "pri"} sm" href="exam.html?exam=${ex}">${a ? "View tests" : "Preview & unlock"}</a></div>
+      <a class="btn ${a ? "" : "pri"} sm" href="dashboard.html?exam=${ex}">${a ? "View tests" : "Preview & unlock"}</a></div>
     </div>`;
   };
 

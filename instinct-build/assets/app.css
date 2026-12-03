@@ -3,7 +3,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}
+h1{font-size:clamp(32px,4.6vw,54px);font-weight:800;line-height:1.05}
 h2{font-size:clamp(24px,3vw,34px);font-weight:800}
 h3{font-size:19px;font-weight:700}
 p{margin:0 0 12px}
@@ -188,7 +188,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .price li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line);font-size:15px}
 .price li::before{content:"";position:absolute;left:4px;top:13px;width:11px;height:6px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
 .price.best{border:2px solid var(--brand)}
-.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--amber);color:#fff;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:var(--r-pill);white-space:nowrap}
+.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:var(--r-pill);white-space:nowrap}
 .toggle{display:inline-flex;background:var(--tint);border-radius:var(--r-pill);padding:4px}
 .toggle button{border:0;background:none;padding:8px 18px;border-radius:var(--r-pill);font-weight:700;min-height:38px}
 .toggle button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.14)}
@@ -239,9 +239,8 @@ html{scroll-behavior:smooth}
 .cell.ans::before{content:"✓";position:absolute;top:-6px;right:-4px;font-size:10px;background:var(--card);color:var(--brand);border-radius:50%;width:15px;height:15px;display:grid;place-items:center;border:1.5px solid var(--brand);font-weight:800}
 .rv .o.ok{background:var(--ok2-bg);border-color:var(--ok2);color:var(--ok2)}
 
-/* key numbers in brand colour (trial, pending owner approval) */
-.num,.amt{color:var(--brand)}
-.kpi b{color:var(--brand)}
+/* prices in brand indigo (Claude reference); scores and stat numbers stay dark ink */
+.amt{color:var(--brand)}
 
 /* console tool buttons on the dark top bar */
 .ctop .btn.tool{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:var(--paper)}
@@ -260,3 +259,92 @@ html{scroll-behavior:smooth}
   .pal.open{transform:none}
 }
 .sw-steps i.cur{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ---------- V6: Claude design port (3 Dec 2026, owner instruction) ---------- */
+
+/* hero free-test box: white 22px card, big shadow, teal header strip */
+.heroBox{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;min-height:470px;display:flex;flex-direction:column}
+.heroBox .hb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-26px -26px 18px;padding:14px 26px;background:var(--accent);color:#fff;border-radius:22px 22px 0 0}
+.heroBox .hb-head b{font-size:19px;display:flex;align-items:center;gap:8px}
+.heroBox .hb-badge{font-size:13px;font-weight:700;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.2);color:#fff}
+.hb-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hb-exam{text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:18px;min-height:150px}
+.hb-exam .c{font-size:13px;font-weight:700;color:var(--brand)}
+.hb-exam .n{display:block;font-size:20px;font-weight:800;margin:2px 0}
+.hb-exam .m{font-size:14px;color:var(--ink-2)}
+.hb-exam .go{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:var(--r-pill);background:var(--brand);color:#fff;font-weight:700;font-size:14px}
+.hb-bar{height:6px;border-radius:4px;background:var(--accent-bg);margin-bottom:12px;overflow:hidden}
+.hb-bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+
+/* feature band: light indigo, teal icon circles, no card boxes */
+.bandFeatures{background:var(--band);border-block:1px solid var(--band-line)}
+.featIcon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent-bg);color:var(--accent);margin-bottom:12px}
+.featX b{font-size:19px}
+.featX p{margin:6px 0 0;color:var(--ink-2)}
+
+/* exam picker (Claude "Choose your exam") */
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.xstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.xstat{background:var(--tint);border-radius:12px;padding:10px}
+.xstat b{display:block;font-size:20px;font-weight:800}
+.xstat span{font-size:13px;color:var(--ink-2)}
+.xfree{margin-top:16px;padding:14px;border-radius:14px;background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* dashboard: dark sidebar + main views (Claude layout) */
+.dash{display:flex;flex-wrap:wrap;min-height:calc(100vh - 65px)}
+.side{flex:1 1 250px;max-width:270px;background:var(--dark);color:#ECEEF6;padding:22px 14px;box-sizing:border-box}
+.side .id{padding:0 10px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.side .id .c{font-size:13px;font-weight:700;color:var(--accent-ondark)}
+.side .id b{font-size:18px}
+.side .mi{display:flex;justify-content:space-between;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:0;margin-bottom:4px;background:transparent;color:#ECEEF6;font-weight:600;text-decoration:none}
+.side .mi.on{background:var(--brand);color:#fff;font-weight:700}
+.side .mi.lock{color:var(--dark-soft)}
+.side .mi .r{opacity:.75}
+.side .access{margin-top:22px;padding:14px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:14px}
+.side .access span{color:var(--dark-soft)}
+.side .hint{margin:18px 12px 0;font-size:13px;color:var(--dark-soft)}
+.dmain{flex:999 1 560px;min-width:0;padding:32px clamp(16px,3vw,40px);box-sizing:border-box}
+.nextup{background:var(--dark);color:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.nextup .lbl{font-size:13px;font-weight:700;color:var(--accent-ondark)}
+.nextup h3{margin:8px 0 6px;font-size:24px}
+.nextup p{margin:0 0 16px;color:#C7CBE0;font-size:15px}
+.nextup .btn{margin-top:auto;background:var(--accent);border-color:var(--accent);color:#fff}
+.segs{display:flex;gap:6px}
+.segs i{flex:1;height:10px;border-radius:5px;background:var(--tint)}
+.segs i.done{background:var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin:18px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bars .b i{display:block;width:100%;max-width:56px;border-radius:8px 8px 0 0;background:var(--accent)}
+.bars .b i.dash{background:transparent;border:1.5px dashed var(--line-2)}
+.barslbl{display:flex;gap:14px;font-size:13px;color:var(--ink-2)}
+.barslbl span{flex:1;text-align:center}
+.mtag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:var(--r-pill)}
+.mtag.done{background:var(--ok-bg);color:var(--ok)}
+.mtag.new{background:var(--accent-bg);color:var(--accent)}
+.mtag.lock{background:var(--tint);color:var(--ink-2)}
+.custom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ccard{text-decoration:none;color:var(--ink);border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px;min-height:110px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left}
+.ccard b{font-size:18px}
+.ccard .m{font-size:14px;color:var(--ink-2)}
+.ccard .s{margin-top:auto;font-size:14px;font-weight:700;color:var(--accent)}
+.notecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.notecard .pdf{flex:none;padding:8px 12px;border-radius:var(--r-pill);border:1.5px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;font-size:13px}
+.hamBtn{display:none}
+@media(max-width:900px){
+  .side{position:fixed;inset:0 auto 0 0;width:270px;max-width:none;z-index:70;transform:translateX(-105%);transition:transform .25s;overflow:auto}
+  .side.open{transform:none}
+  .hamBtn{display:inline-flex}
+  .scrim{position:fixed;inset:0;background:rgba(10,12,26,.5);z-index:65}
+}
+
+/* results: "Showing results for" dropdown (Claude) */
+.showingFor{position:relative;z-index:44;margin:16px 0 0}
+.showingFor .lbl{font-size:14px;font-weight:700;color:var(--ink-2);margin-right:10px}
+.sfBtn{padding:10px 16px;border-radius:12px;border:1.5px solid var(--brand);background:var(--card);font-weight:800;font-size:16px;color:var(--ink)}
+.sfMenu{position:absolute;top:52px;left:0;width:290px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px -12px rgba(20,24,60,.3);padding:6px;z-index:45}
+.sfMenu button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:10px;font-size:15px;background:transparent;color:var(--ink)}
+.sfMenu button.on{background:var(--brand-bg);font-weight:700}
+.sfMenu button .s{font-size:13px;font-weight:700}
+.sfMenu button .s.sc{color:var(--ok)}
+.sfMenu button .s.na{color:var(--ink-3)}
+.emptyDash{background:var(--card);border:1.5px dashed var(--line-2);border-radius:20px;padding:48px 28px;text-align:center;margin-top:18px}

@@ -18,7 +18,7 @@
     const byD = {};
     pool.forEach(q => (byD[q.d] = byD[q.d] || []).push(q));
     $("#app").innerHTML = `
-      <a class="backlink" href="exam.html?exam=${ex}">← ${e.short} hub</a>
+      <a class="backlink" href="dashboard.html?exam=${ex}">← ${e.short} hub</a>
       <div style="margin:14px 0 22px"><span class="tag t-brand">${e.code}</span>
       <h1 style="font-size:clamp(26px,3.4vw,40px);margin:10px 0 8px">Numericals gym${chFilter ? ` · Ch ${chFilter} ${esc(CHAPTERS[ex][chFilter])}` : ""}</h1>
       <p class="muted" style="margin:0;max-width:46em">Practice mode, not exam mode: answer, get instant feedback, then open the step-by-step method. The goal is to own the method, not memorise the answer. Keep Excel open — the formula is in every walkthrough.</p></div>
@@ -69,11 +69,11 @@
 
   function summary() {
     $("#app").innerHTML = `
-      <a class="backlink" href="exam.html?exam=${ex}">← ${e.short} hub</a>
+      <a class="backlink" href="dashboard.html?exam=${ex}">← ${e.short} hub</a>
       <div class="card" style="max-width:640px;margin:14px auto 0;text-align:center">
         <h1 style="font-size:30px">Set complete</h1>
         <p class="muted">${state.right} of ${state.done} right.</p>
-        <div class="ctas" style="justify-content:center"><button class="btn pri" id="again">Another set</button><a class="btn" href="exam.html?exam=${ex}">Back to the hub</a></div>
+        <div class="ctas" style="justify-content:center"><button class="btn pri" id="again">Another set</button><a class="btn" href="dashboard.html?exam=${ex}">Back to the hub</a></div>
         ${state.right < state.done ? `<p class="small muted" style="margin-top:14px">Tip: retry the ones you missed after re-reading the workbook pages shown under each method.</p>` : `<p class="small" style="margin-top:14px;color:var(--ok);font-weight:700">Clean sweep. Move up a difficulty.</p>`}
       </div>`;
     $("#again").onclick = ladder;
