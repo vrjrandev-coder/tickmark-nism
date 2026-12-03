@@ -40,3 +40,7 @@ Claude is the single builder. Other AIs (Instinct, ChatGPT) review and give feed
 Feedback goes in `FEEDBACK.md`, sorted into **Must-fix / Should / Could**. Name the screen it applies to: home, pricing, exam page, test console or results.
 
 Changes are made in batches after each review round.
+
+## Mock-ups
+
+Visual demo v2 (website view): https://vrjrandev-coder.github.io/tickmark-nism/mockups/v2/

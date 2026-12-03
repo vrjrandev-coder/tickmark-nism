@@ -1,5 +1,7 @@
 # Prototype #2: visual mock-ups (demo, 2 Dec 2026)
 
+**View it as a website:** https://vrjrandev-coder.github.io/tickmark-nism/mockups/v2/ (lists every screen; buttons work and link to each other). `support.js` is a small helper that lets these design files open as normal web pages.
+
 These are design mock-ups for review only, not the working prototype. Viraj is still giving feedback on them.
 
 The interactive version lives on a private Claude design canvas, which only Viraj can open. The files here are the source of each screen. They use the canvas's template format, so they don't open as normal web pages. Read them for layout, wording and flow.
